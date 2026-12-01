@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+
+    <!-- BOOTSRAP  -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap-grid.css"
+      integrity="sha512-O2WE9LqIA7hYNqNAFnmn3rGTJs6nFF9/Lf+0q2GVgoG33+4wIymnlK68HJh68pqiti6UZUk+Mf3lZgYKN00QgQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!--FONT AWESOME -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet" href="/author/main.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <div class="main_frame">
+        <div class="left_frame">
+          <div class="left1">
+            <div class="left1_pfp">
+              <img
+                src="images/profile.png"
+                width="156px"
+                height="142px"
+                alt=""
+              />
+            </div>
+            <div class="left1-2"><%=user.name%></div>
+            <div class="left1-3claer"><%=user.profession%></div>
+            <div class="left1_icons">
+              <a class="link_href" href="http://localhost:3000/author/">
+                <div class="icon">
+                  <img src="icon/facebook.svg" class="icon-1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/instagram.svg" class="icon-1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/twitter.svg" class="icon-1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/inkedin.svg" class="icon-1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/youtube.svg" class="icon-1" />
+                </div>
+              </a>
+              <a class="link_href" href="">
+                <div class="icon">
+                  <img src="icon/Dribbble.svg" class="icon-1" />
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="left2">
+            <div class="left2_state">
+              <div class="left2_text">Age</div>
+              <div class="left2_value"><%=user.age%></div>
+            </div>
+            <div class="left2_state">
+              <div class="left2_text">Residence</div>
+              <div class="left2_value"><%=user.residence%></div>
+            </div>
+            <div class="left2_state">
+              <div class="left2_text">Freelance</div>
+              <div class="left2_value" style="color: rgb(0, 213, 0)">
+                Available
+              </div>
+            </div>
+            <div class="left2_state">
+              <div class="left2_text">Address</div>
+              <div class="left2_value"><%=user.adress%></div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="left3">
+            <div class="left3_header">Languages</div>
+            <div class="left3_state">
+              <div class="left3_text"><%=user.languages[0]%></div>
+              <div class="left3_value">100%</div>
+            </div>
+            <div class="left3_line">
+              <div class="left3_inline"></div>
+            </div>
+            <div class="left3_state">
+              <div class="left3_text"><%=user.languages[1]%></div>
+              <div class="left3_value">80%</div>
+            </div>
+            <div class="left3_line">
+              <div class="left3_inline" style="width: 208px"></div>
+            </div>
+            <div class="left3_state">
+              <div class="left3_text"><%=user.languages[2]%></div>
+              <div class="left3_value">60%</div>
+            </div>
+            <div class="left3_line">
+              <div class="left3_inline" style="width: 190px"></div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="left4">
+            <div class="left3_header">Skills</div>
+            <div class="left3_state">
+              <div class="left3_text"><%=user.skills[0]%></div>
+              <div class="left3_value">90%</div>
+            </div>
+            <div class="left3_line">
+              <div class="left3_inline" style="width: 209px"></div>
+            </div>
+            <div class="left3_state">
+              <div class="left3_text"><%=user.skills[1]%></div>
+              <div class="left3_value">85%</div>
+            </div>
+            <div class="left3_line">
+              <div class="left3_inline" style="width: 207px"></div>
+            </div>
+            <div class="left3_state">
+              <div class="left3_text"><%=user.skills[2]%></div>
+              <div class="left3_value">80</div>
+            </div>
+            <div class="left3_line">
+              <div class="left3_inline" style="width: 201px"></div>
+            </div>
+            <div class="left3_state">
+              <div class="left3_text"><%=user.skills[3]%></div>
+              <div class="left3_value">75%</div>
+            </div>
+            <div class="left3_line">
+              <div class="left3_inline" style="width: 187px"></div>
+            </div>
+            <div class="left3_state">
+              <div class="left3_text"><%=user.skills[4]%></div>
+              <div class="left3_value">85%</div>
+            </div>
+            <div class="left3_line">
+              <div class="left3_inline" style="width: 207px"></div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="left5">
+            <div class="left3_header">Extra Skills</div>
+            <div class="left5_state">
+              <img class="left5_icon" src="icon/icons.svg" />Bootstrap,
+              Materialize
+            </div>
+            <div class="left5_state">
+              <img class="left5_icon" src="icon/icons.svg" />Stylus, Sass, Less
+            </div>
+            <div class="left5_state">
+              <img class="left5_icon" src="icon/icons.svg" />Gulp, Webpack,
+              Grunt
+            </div>
+            <div class="left5_state">
+              <img class="left5_icon" src="icon/icons.svg" />
+              GIT Knowledge
+            </div>
+          </div>
+          <div class="line"></div>
+        </div>
+        <div class="center_frame">
+          <div class="upper_middle">
+            <div class="circle"><img src="icon/15.svg" /></div>
+            <div class="circle2"><img src="icon/16.svg" /></div>
+            <div class="square"><img src="icon/51.svg" /></div>
+            <div class="circle3"><img src="icon/12.svg" /></div>
+            <div class="square2"><img src="icon/52.svg" /></div>
+            <div class="circle4"><img src="icon/13.svg" /></div>
+            <div class="triangle"><img src="icon/1.svg" /></div>
+            <div class="upper_left">
+              <div class="upper_1"><p>Software Engineer in IT Company</p></div>
+              <div class="upper_2">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et,
+                  volutpat feugiat placerat lobortis. Natoque rutrum semper sed
+                  suspendisse nunc lectus.
+                </p>
+              </div>
+              <div class="upper_3"><button class="btn">HIRE ME →</button></div>
+            </div>
+            <div class="upper_right">
+              <img class="image" src="images/image.png" />
+            </div>
+          </div>
+          <div class="bottom_middle">
+            <div class="bottom_text">My Services</div>
+            <div class="bottom_text2">
+              Amet minim mollit non deserunt ullamco est sit aliqua dolor do
+              amet sint. Velit officia consequat duis enim velit mollit. lorem
+              ipsum
+            </div>
+            <div class="cont_group">
+              <div class="container">
+                <div class="cont_image">
+                  <img src="box_images/coding.svg" />
+                </div>
+                <div class="cont_htext">Web Development</div>
+                <div class="cont_text">Blog, E-Commerce</div>
+              </div>
+              <div class="container">
+                <div class="cont_image">
+                  <img src="box_images/illustration.svg" />
+                </div>
+                <div class="cont_htext">UI/UX</div>
+                <div class="cont_text">Mobile App, Website Design</div>
+              </div>
+              <div class="container">
+                <div class="cont_image">
+                  <img src="box_images/microphone.svg" />
+                </div>
+                <div class="cont_htext">Sound Design</div>
+                <div class="cont_text">Voice Over, Beat Making</div>
+              </div>
+            </div>
+            <div class="cont_group">
+              <div class="container">
+                <div class="cont_image">
+                  <img src="box_images/game.svg" />
+                </div>
+                <div class="cont_htext">Game Design</div>
+                <div class="cont_text">Character Design, Props & Objects</div>
+              </div>
+              <div class="container">
+                <div class="cont_image">
+                  <img src="box_images/photographer.svg" />
+                </div>
+                <div class="cont_htext">Photography</div>
+                <div class="cont_text">Portrait, Product Photography</div>
+              </div>
+              <div class="container">
+                <div class="cont_htext">Advertising</div>
+                <div class="cont_text" style="width: 260px; height: 78px">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae
+                  nulla diam in ac dictum a urna viverra morbi.
+                </div>
+                <div
+                  class="cont_text"
+                  style="
+                    font-size: 12px;
+                    font-weight: bold;
+                    color: #ffb400;
+                    margin-top: 15px;
+                  "
+                >
+                  ORDER NOW >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="right_frame">
+          <div class="top"><img src="btn_icon/contrast.svg" /></div>
+          <div class="main">
+            <div class="right_icon"><img src="btn_icon/home.svg" /></div>
+            <div class="right_icons"><img src="btn_icon/services.svg" /></div>
+            <div class="right_icons"><img src="btn_icon/cv.svg" /></div>
+            <div class="right_icons"><img src="btn_icon/portfolio.svg" /></div>
+            <div class="right_icons"><img src="btn_icon/blog.svg" /></div>
+            <div class="right_icons"><img src="btn_icon/contact.svg" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

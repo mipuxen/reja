@@ -3,9 +3,7 @@
 // C-TASK
 
 // B-TASK
-
-
-
+app;
 
 // A-TASK
-console.log('Train task ishga tushdi');
+console.log("Train task ishga tushdi");
