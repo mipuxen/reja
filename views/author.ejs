@@ -5,16 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio</title>
 
-    <!-- BOOTSRAP  -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap-grid.css"
-      integrity="sha512-O2WE9LqIA7hYNqNAFnmn3rGTJs6nFF9/Lf+0q2GVgoG33+4wIymnlK68HJh68pqiti6UZUk+Mf3lZgYKN00QgQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-
-    <!--FONT AWESOME -->
+    <!-- Font AWESOME -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
@@ -23,26 +14,43 @@
       referrerpolicy="no-referrer"
     />
 
-    <!-- Main CSS -->
+    <!-- BOOTSRAP -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap-grid.css"
+      integrity="sha512-O2WE9LqIA7hYNqNAFnmn3rGTJs6nFF9/Lf+0q2GVgoG33+4wIymnlK68HJh68pqiti6UZUk+Mf3lZgYKN00QgQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
 
-    <link rel="stylesheet" href="/author/main.css" />
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Scoutie+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- AUTHOR CSS -->
+    <link rel="stylesheet" href="/author/author.css" />
   </head>
   <body>
     <div class="frame">
       <div class="main_frame">
         <div class="left_frame">
-          <div class="left1">
-            <div class="left1_pfp">
+          <!-- left 1 start -->
+          <div class="left_1">
+            <div class="left_1_photo">
               <img
-                src="images/profile.png"
+                src="/author/images/profile.png "
                 width="156px"
                 height="142px"
-                alt=""
+                alt="portfolio"
               />
             </div>
-            <div class="left1-2"><%=user.name%></div>
-            <div class="left1-3claer"><%=user.profession%></div>
-            <div class="left1_icons">
+            <div class="left_1_name"><%=user.name%></div>
+            <div class="left_1_job"><%=user.profession%></div>
+            <div class="left_1_icons">
               <a class="link_href" href="http://localhost:3000/author/">
                 <div class="icon">
                   <img src="icon/facebook.svg" class="icon-1" />
@@ -55,133 +63,158 @@
               </a>
               <a class="link_href" href="">
                 <div class="icon">
-                  <img src="icon/twitter.svg" class="icon-1" />
+                  <img src="icon/twitter.svg" class="icon_1" />
                 </div>
               </a>
               <a class="link_href" href="">
                 <div class="icon">
-                  <img src="icon/inkedin.svg" class="icon-1" />
+                  <img src="icon/linkedin.svg" class="icon_1" />
                 </div>
               </a>
               <a class="link_href" href="">
                 <div class="icon">
-                  <img src="icon/youtube.svg" class="icon-1" />
+                  <img src="icon/youtube.svg" class="icon_1" />
                 </div>
               </a>
               <a class="link_href" href="">
                 <div class="icon">
-                  <img src="icon/Dribbble.svg" class="icon-1" />
+                  <img src="icon/Dribbble.svg" class="icon_1" />
                 </div>
               </a>
             </div>
           </div>
-          <div class="line"></div>
-          <div class="left2">
-            <div class="left2_state">
-              <div class="left2_text">Age</div>
-              <div class="left2_value"><%=user.age%></div>
+          <!-- left 1 end -->
+
+          <div class="bottom_line"></div>
+
+          <!-- left 2 intrduction start -->
+          <div class="left_2">
+            <div class="left_2_state">
+              <div class="left_2_text">Age</div>
+              <div class="left_2_value"><%=user.age%></div>
             </div>
-            <div class="left2_state">
-              <div class="left2_text">Residence</div>
-              <div class="left2_value"><%=user.residence%></div>
+            <div class="left_2_state">
+              <div class="left_2_text">Residence</div>
+              <div class="left_2_value"><%=user.residence%></div>
             </div>
-            <div class="left2_state">
-              <div class="left2_text">Freelance</div>
-              <div class="left2_value" style="color: rgb(0, 213, 0)">
+            <div class="left_2_state">
+              <div class="left_2_text">Freelance</div>
+              <div class="left_2_value" style="color: rgb(0, 213, 0)">
                 Available
               </div>
             </div>
-            <div class="left2_state">
-              <div class="left2_text">Address</div>
-              <div class="left2_value"><%=user.adress%></div>
+            <div class="left_2_state">
+              <div class="left_2_text">Address</div>
+              <div class="left_2_value"><%=user.adress%></div>
             </div>
           </div>
-          <div class="line"></div>
-          <div class="left3">
-            <div class="left3_header">Languages</div>
-            <div class="left3_state">
-              <div class="left3_text"><%=user.languages[0]%></div>
-              <div class="left3_value">100%</div>
+          <!-- left 2 introduction end -->
+
+          <div class="bottom_line"></div>
+
+          <!-- left 3 language start -->
+          <div class="left_3">
+            <div class="left_3_header">Languages</div>
+            <div class="left_3_state">
+              <div class="left_3_text"><%=user.languages[0]%></div>
+              <div class="left_3_value">100%</div>
             </div>
-            <div class="left3_line">
-              <div class="left3_inline"></div>
+            <div class="left_3_line">
+              <div class="left_3_inline"></div>
             </div>
-            <div class="left3_state">
-              <div class="left3_text"><%=user.languages[1]%></div>
-              <div class="left3_value">80%</div>
+            <div class="left_3_state">
+              <div class="left_3_text"><%=user.languages[1]%></div>
+              <div class="left_3_value">80%</div>
             </div>
-            <div class="left3_line">
-              <div class="left3_inline" style="width: 208px"></div>
+            <div class="left_3_line">
+              <div class="left_3_inline" style="width: 208px"></div>
             </div>
-            <div class="left3_state">
-              <div class="left3_text"><%=user.languages[2]%></div>
-              <div class="left3_value">60%</div>
+            <div class="left_3_state">
+              <div class="left_3_text"><%=user.languages[2]%></div>
+              <div class="left_3_value">60%</div>
             </div>
-            <div class="left3_line">
-              <div class="left3_inline" style="width: 190px"></div>
-            </div>
-          </div>
-          <div class="line"></div>
-          <div class="left4">
-            <div class="left3_header">Skills</div>
-            <div class="left3_state">
-              <div class="left3_text"><%=user.skills[0]%></div>
-              <div class="left3_value">90%</div>
-            </div>
-            <div class="left3_line">
-              <div class="left3_inline" style="width: 209px"></div>
-            </div>
-            <div class="left3_state">
-              <div class="left3_text"><%=user.skills[1]%></div>
-              <div class="left3_value">85%</div>
-            </div>
-            <div class="left3_line">
-              <div class="left3_inline" style="width: 207px"></div>
-            </div>
-            <div class="left3_state">
-              <div class="left3_text"><%=user.skills[2]%></div>
-              <div class="left3_value">80</div>
-            </div>
-            <div class="left3_line">
-              <div class="left3_inline" style="width: 201px"></div>
-            </div>
-            <div class="left3_state">
-              <div class="left3_text"><%=user.skills[3]%></div>
-              <div class="left3_value">75%</div>
-            </div>
-            <div class="left3_line">
-              <div class="left3_inline" style="width: 187px"></div>
-            </div>
-            <div class="left3_state">
-              <div class="left3_text"><%=user.skills[4]%></div>
-              <div class="left3_value">85%</div>
-            </div>
-            <div class="left3_line">
-              <div class="left3_inline" style="width: 207px"></div>
+            <div class="left_3_line">
+              <div class="left_3_inline" style="width: 190px"></div>
             </div>
           </div>
-          <div class="line"></div>
-          <div class="left5">
+          <!-- left 3 languge end -->
+
+          <div class="bottom_line"></div>
+
+          <!-- left 4 skills start-->
+          <div class="left_4">
+            <div class="left_3_header">Skills</div>
+            <!-- HTML -->
+            <div class="left_3_state">
+              <div class="left_3_text"><%=user.skills[0]%></div>
+              <div class="left_3_value">90%</div>
+            </div>
+            <div class="left_3_line">
+              <div class="left_3_inline" style="width: 209px"></div>
+            </div>
+            <!-- CSS -->
+            <div class="left_3_state">
+              <div class="left_3_text"><%=user.skills[1]%></div>
+              <div class="left_3_value">85%</div>
+            </div>
+            <div class="left_3_line">
+              <div class="left_3_inline" style="width: 207px"></div>
+            </div>
+            <!-- JS -->
+            <div class="left_3_state">
+              <div class="left_3_text"><%=user.skills[2]%></div>
+              <div class="left_3_value">80%</div>
+            </div>
+            <div class="left_3_line">
+              <div class="left_3_inline" style="width: 201px"></div>
+            </div>
+            <!-- PHP -->
+            <div class="left_3_state">
+              <div class="left_3_text"><%=user.skills[3]%></div>
+              <div class="left_3_value">75%</div>
+            </div>
+            <div class="left_3_line">
+              <div class="left_3_inline" style="width: 185px"></div>
+            </div>
+            <!-- WordPress -->
+            <div class="left_3_state">
+              <div class="left_3_text"><%=user.skills[4]%></div>
+              <div class="left_3_value">85%</div>
+            </div>
+            <div class="left_3_line">
+              <div class="left_3_inline" style="width: 207px"></div>
+            </div>
+          </div>
+          <!-- left 4 skills end -->
+
+          <div class="bottom_line"></div>
+
+          <!-- left 5 Extra skills start  -->
+          <div class="left_5">
             <div class="left3_header">Extra Skills</div>
-            <div class="left5_state">
-              <img class="left5_icon" src="icon/icons.svg" />Bootstrap,
-              Materialize
+            <div class="left_5_state">
+              <img class="left_5_icon" src="icon/icons.svg" /><%=
+              user.extra_skills[0] %>
             </div>
-            <div class="left5_state">
-              <img class="left5_icon" src="icon/icons.svg" />Stylus, Sass, Less
+            <div class="left_5_state">
+              <img class="left_5_icon" src="icon/icons.svg" /><%=
+              user.extra_skills[1] %>
             </div>
-            <div class="left5_state">
-              <img class="left5_icon" src="icon/icons.svg" />Gulp, Webpack,
-              Grunt
+            <div class="left_5_state">
+              <img class="left_5_icon" src="icon/icons.svg" /><%=
+              user.extra_skills[2] %>
             </div>
-            <div class="left5_state">
-              <img class="left5_icon" src="icon/icons.svg" />
-              GIT Knowledge
+            <div class="left_5_state">
+              <img class="left_5_icon" src="icon/icons.svg" /><%=
+              user.extra_skills[3] %>
             </div>
           </div>
-          <div class="line"></div>
+          <!-- left 5 Extra skills end -->
+          <div class="bottom_line"></div>
         </div>
-        <div class="center_frame">
+
+        <!-- MIDDLE FRAME START -->
+        <div class="midd_frame">
           <div class="upper_middle">
             <div class="circle"><img src="icon/15.svg" /></div>
             <div class="circle2"><img src="icon/16.svg" /></div>
@@ -251,26 +284,21 @@
                 <div class="cont_text">Portrait, Product Photography</div>
               </div>
               <div class="container">
-                <div class="cont_htext">Advertising</div>
+                <div class="cont_hedear_text">Advertising</div>
                 <div class="cont_text" style="width: 260px; height: 78px">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae
                   nulla diam in ac dictum a urna viverra morbi.
                 </div>
-                <div
-                  class="cont_text"
-                  style="
-                    font-size: 12px;
-                    font-weight: bold;
-                    color: #ffb400;
-                    margin-top: 15px;
-                  "
-                >
-                  ORDER NOW >
+
+                <div class="ordernow_text">
+                  <a href="http://localhost:3000/author/">ORDER NOW></a>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- right frame strart -->
         <div class="right_frame">
           <div class="top"><img src="btn_icon/contrast.svg" /></div>
           <div class="main">
@@ -282,6 +310,7 @@
             <div class="right_icons"><img src="btn_icon/contact.svg" /></div>
           </div>
         </div>
+        <!-- right frame end -->
       </div>
     </div>
   </body>

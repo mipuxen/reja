@@ -1,26 +1,209 @@
 {
-  "name": "Steve",
-  "profession": "Software Engineer",
-  "age": 20,
-  "residence": "S.Korea",
-  "adress": "S.Korea, Busan",
-  "languages": ["Uzbek", "Korean", "English"],
-  "skills": ["Html", "Css", "Js", "NodeJS", "Python"],
-  "extra_skills": ["Bootstrap", "Materialize", "Styling", "Sass", "Django"],
-  "work_place": "IT Company",
-  "service_desc": "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint.",
-  "about_me": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-  "city": "Denau",
-  "title": ["Flower", "Seedlings", "Gardner", "Old", "New"],
-  "flower_desc": [
-    "What is a Flower?",
-    "What is a Seedling?",
-    "Who is a Gardner?",
-    "What is Old?",
-    "What is New?"
+  "name": "Marcos",
+  "profession": "Heart",
+  "age": 24,
+  "residence": "BD",
+  "freelance": "Available",
+  "adress": "Dhaka, Bangladesh",
+  "city": "Dhaka",
+  "work_place": "OHSU Hospital",
+
+  "languages": ["Bangla", "English", "Spanish"],
+  "languages_percent": ["100%", "80%", "60%"],
+  "skills": ["HTML", "CSS", "JS", "PHP", "WordPress"],
+  "extra_skills": [
+    "Bootstrap, Materialize",
+    "Stylus, Sass, Less",
+    "Gulp, Webpack, Grunt",
+    "GIT Knowledge"
   ],
-  "flower_name": ["Tulip", "Daffodil", "Peony", "Sunflower", "Bluebell"],
-  "flower_price": ["150", "250", "320", "100", "310", "100", "220", "180"],
-  "famous_words": ["World is Beautiful with Flowers"],
-  "famous_name": ["Steve Jobs"]
+  "hero_title": "Doctor neurologists in OHSU Hospital",
+  "about_me": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et, volutpat feugiat placerat lobortis. Natoque rutrum semper sed suspendisse nunc lectus.",
+  "section_desc": "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Lorem ipsum",
+  "services": [
+    {
+      "title": "Web Development",
+      "text": "Blog, E-Commerce",
+      "icon": "coding.svg"
+    },
+    {
+      "title": "UI/UX Design",
+      "text": "Mobile App, Website Design",
+      "icon": "illustration.svg"
+    },
+    {
+      "title": "Sound Design",
+      "text": "Voice Over, Beat Making",
+      "icon": "microphone.svg"
+    },
+    {
+      "title": "Game Design",
+      "text": "Character Design, Props & Objects",
+      "icon": "game.svg"
+    },
+    {
+      "title": "Photography",
+      "text": "Portrait, Product Photography",
+      "icon": "photographer.svg"
+    },
+    {
+      "title": "Advertising",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae nulla diam in ac dictum a urna viverra morbi.",
+      "icon": ""
+    }
+  ],
+  "prices": [
+    {
+      "plan": "Silver",
+      "price": "$0.00",
+      "yes": ["UI Design", "Web Development"],
+      "no": [
+        "Logo Design",
+        "Seo Optimization",
+        "WordPress Integration",
+        "5 Websites",
+        "Unlimited User",
+        "20 GB Bandwith"
+      ]
+    },
+    {
+      "plan": "Gold",
+      "price": "$50.00",
+      "yes": [
+        "UI Design",
+        "Web Development",
+        "Logo Design",
+        "Seo Optimization"
+      ],
+      "no": [
+        "WordPress Integration",
+        "5 Websites",
+        "Unlimited User",
+        "20 GB Bandwith"
+      ]
+    },
+    {
+      "plan": "Dimond",
+      "price": "$80.00",
+      "yes": [
+        "UI Design",
+        "Web Development",
+        "Logo Design",
+        "Seo Optimization",
+        "WordPress Integration",
+        "5 Websites",
+        "Unlimited User",
+        "20 GB Bandwith"
+      ],
+      "no": []
+    }
+  ],
+  "price_text": "For most businesses that want to optimize web queries",
+  "recommendations": [
+    {
+      "title": "Great Quality!",
+      "name": "James Gouse",
+      "job": "Graphic Designer",
+      "image": "rec1.png"
+    },
+    {
+      "title": "Amazing Work!",
+      "name": "Tiana Philips",
+      "job": "Photographer",
+      "image": "rec2.png"
+    },
+    {
+      "title": "Great Quality!",
+      "name": "Talan Westervelt",
+      "job": "Business Man",
+      "image": "rec3.png"
+    }
+  ],
+  "rec_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae nulla diam in ac dictum a urna viverra morbi. Morbi donec amet.",
+  "education": [
+    {
+      "place": "University Of Toronto",
+      "role": "Student",
+      "date": "Jan 2016 - Dec 2021",
+      "title": "Certificate Of Web Training"
+    },
+    {
+      "place": "Programming Course",
+      "role": "Student",
+      "date": "Jan 2016 - Dec 2021",
+      "title": "Certificate Of Web Training"
+    },
+    {
+      "place": "Web Developer Courses",
+      "role": "Student",
+      "date": "Jan 2016 - Dec 2021",
+      "title": "Certificate Of Web Training"
+    }
+  ],
+  "work_history": [
+    {
+      "place": "Lead Web Designer",
+      "role": "Student",
+      "date": "Jan 2016 - Dec 2021",
+      "title": "Certificate Of Web Training"
+    },
+    {
+      "place": "Junior Web Designer",
+      "role": "Student",
+      "date": "Jan 2016 - Dec 2021",
+      "title": "Certificate Of Web Training"
+    },
+    {
+      "place": "Senior Web Designer",
+      "role": "Student",
+      "date": "Jan 2016 - Dec 2021",
+      "title": "Certificate Of Web Training"
+    }
+  ],
+  "history_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Amet dapibus nibh ut faucibus nunc, egestas id amet porttitor. Pulvinar quisque sed amet, nulla nunc. Eleifend sodales posuere fusce tempus etiam et pellentesque. Molestie risus enim neque eget dui.",
+  "portfolio_categories": [
+    "All Categories",
+    "UI Design",
+    "Web Templates",
+    "Logo",
+    "Branding"
+  ],
+  "portfolio_images": [
+    "p1.png",
+    "p2.png",
+    "p3.png",
+    "p4.png",
+    "p5.png",
+    "p6.png",
+    "p7.png",
+    "p8.png",
+    "p9.png"
+  ],
+  "blog": [
+    {
+      "title": "How To Make Web Templates",
+      "image": "blog1.png"
+    },
+    {
+      "title": "Make Business Card",
+      "image": "blog2.png"
+    },
+    {
+      "title": "How To Make Flyer Design",
+      "image": "blog3.png"
+    }
+  ],
+  "blog_text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae nulla diam in ac dictum a urna",
+  "contact": {
+    "country": "Bangladesh",
+    "city": "Dhaka",
+    "street": "35 Vhatara, Badda",
+    "email": "youremail@gmail.com",
+    "skype": "@yourusername",
+    "telegram": "@yourusername",
+    "support": "15369",
+    "office": "+58 (021)356 587 235",
+    "personal": "+58 (021)356 587 235"
+  },
+  "brands": ["brand1.png", "brand2.png", "brand3.png", "brand4.png"]
 }
