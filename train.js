@@ -1,4 +1,35 @@
-//MIT TASK - A
+// MIT TASK - A
+
+/*
+
+###. MEETINGDA BAJARILDI:
+
+Shunday 2 parametrli function tuzing, hamda birinchi parametrdagi letterni ikkinchi parametrdagi sozdan qatnashga sonini return qilishi kerak boladi.
+MASALAN countLetter("e", "engineer") 3ni return qiladi.
+
+masalani yechimi:
+agarda npm run train deganimda train.js ishga tushmasa yengilgina “FAIL” bo’lasiz!
+
+*/
+//DEFINE
+// let count = 0;
+function countLetter(letter, word) {
+  for (let a = 0; a < word.length; a++) {
+    if (word[a] === letter) {
+      count++;
+    }
+  }
+  return count;
+  //ternary uslubda if else
+  // return count === 0 ? "bu harf yo‘q edi" : count; //meetingda Rafael ideyasi
+}
+let count = 0; // JACK shuyerga yozsa ham ishlaydi deb aytdi
+
+//CALL
+console.log(countLetter("e", "engineer"));
+// console.log(countLetter("a", "Rafael meetingda yechishga yordam berdi"));
+// console.log(countLetter("a", "engineer")); // bu harf yoq edi deb chiqadi.
+// console.log(countLetter("v", "john va jack javob topishdi"));
 
 /* 21-dars. NodeJS event loop va Callback functionlarni o`rganamiz.
       #Darsimiz Rejai
@@ -30,15 +61,15 @@ Handle heavy ("expensive") tasks:
     DNS lookups
 */
 
-console.log("Jack Ma maslahatlari");
-const list = [
-  "Yaxshi talaba bo‘ling", // 0~20
-  "To‘g‘ri boshliq tanlang va ko‘proq xato qiling", // 20~30
-  "o‘zingiz ustida ishlashni boshlang", // 30~40
-  "siz kuchli bolgan narsalarni qiling", //40~50
-  "yoshlarga investitsiya qiling", // 50~60
-  "endi dam oling, foydasi yo‘q endi", // 60
-];
+// console.log("Jack Ma maslahatlari");
+// const list = [
+//   "Yaxshi talaba bo‘ling", // 0~20
+//   "To‘g‘ri boshliq tanlang va ko‘proq xato qiling", // 20~30
+//   "o‘zingiz ustida ishlashni boshlang", // 30~40
+//   "siz kuchli bolgan narsalarni qiling", //40~50
+//   "yoshlarga investitsiya qiling", // 50~60
+//   "endi dam oling, foydasi yo‘q endi", // 60
+// ];
 
 //Callback function
 // function maslahatBering(a, callback) {
@@ -65,29 +96,29 @@ const list = [
 
 // ===============================================================================
 //setinterval bilan callback qanday ishalshi sinab ko`ramiz:
-function maslahatBering(a, callback) {
-  if (typeof a !== "number") callback("Please, Insert a number!", null);
-  else if (a <= 20) callback(null, list[0]);
-  else if (a > 20 && a <= 30) callback(null, list[1]);
-  else if (a > 20 && a <= 40) callback(null, list[2]);
-  else if (a > 20 && a <= 50) callback(null, list[3]);
-  else if (a > 20 && a <= 60) callback(null, list[4]);
-  else {
-    setInterval(function () {
-      callback(null, list[5]);
-    }, 1000);
-  }
-}
+// function maslahatBering(a, callback) {
+//   if (typeof a !== "number") callback("Please, Insert a number!", null);
+//   else if (a <= 20) callback(null, list[0]);
+//   else if (a > 20 && a <= 30) callback(null, list[1]);
+//   else if (a > 20 && a <= 40) callback(null, list[2]);
+//   else if (a > 20 && a <= 50) callback(null, list[3]);
+//   else if (a > 20 && a <= 60) callback(null, list[4]);
+//   else {
+//     setInterval(function () {
+//       callback(null, list[5]);
+//     }, 1000);
+//   }
+// }
 
-console.log("Passed here 0");
-maslahatBering(65, (err, data) => {
-  if (err) console.log("ERROR:", err);
-  console.log("javob:", data);
-});
+// console.log("Passed here 0");
+// maslahatBering(65, (err, data) => {
+//   if (err) console.log("ERROR:", err);
+//   console.log("javob:", data);
+// });
 
-console.log(
-  "har bir sekundda callback + setInterval bitta javobni qaytarib beryapti.",
-);
+// console.log(
+//   "har bir sekundda callback + setInterval bitta javobni qaytarib beryapti.",
+// );
 
 /* har bir sekundda callback + setInterval bitta javobni qaytarib beryapti.
 promise + setIntervalda esa bir marta chiqdi
