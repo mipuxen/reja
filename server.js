@@ -3,7 +3,7 @@ const mongodb = require("mongodb");
 
 let db;
 const connectionString =
-  "mongodb+srv://mipuxen:O7B1IVogaGMwgex4@shuhratbek.2qtpajc.mongodb.net/Reja?authSource=admin&replicaSet=atlas-95syu5-shard-0&readPreference=primary&ssl=true";
+  "mongodb+srv://mipuxen:paroljudaoddiy123@shuhratbek.2qtpajc.mongodb.net/Reja?authSource=admin&replicaSet=atlas-95syu5-shard-0&readPreference=primary&ssl=true";
 
 mongodb.connect(
   connectionString,
