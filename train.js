@@ -1,3 +1,5 @@
+// MIT TASK - B
+
 // MIT TASK - A
 
 /*
@@ -10,9 +12,9 @@ MASALAN countLetter("e", "engineer") 3ni return qiladi.
 masalani yechimi:
 agarda npm run train deganimda train.js ishga tushmasa yengilgina “FAIL” bo’lasiz!
 
-*/
-//DEFINE
-// let count = 0;
+
+DEFINE
+let count = 0;
 function countLetter(letter, word) {
   for (let a = 0; a < word.length; a++) {
     if (word[a] === letter) {
@@ -20,17 +22,17 @@ function countLetter(letter, word) {
     }
   }
   return count;
-  //ternary uslubda if else
-  // return count === 0 ? "bu harf yo‘q edi" : count; //meetingda Rafael ideyasi
+  ternary uslubda if else
+  return count === 0 ? "bu harf yo‘q edi" : count; //meetingda Rafael ideyasi
 }
 let count = 0; // JACK shuyerga yozsa ham ishlaydi deb aytdi
 
-//CALL
+CALL
 console.log(countLetter("e", "engineer"));
-// console.log(countLetter("a", "Rafael meetingda yechishga yordam berdi"));
-// console.log(countLetter("a", "engineer")); // bu harf yoq edi deb chiqadi.
-// console.log(countLetter("v", "john va jack javob topishdi"));
-
+console.log(countLetter("a", "Rafael meetingda yechishga yordam berdi"));
+console.log(countLetter("a", "engineer")); // bu harf yoq edi deb chiqadi.
+console.log(countLetter("v", "john va jack javob topishdi"));
+*/
 /* 21-dars. NodeJS event loop va Callback functionlarni o`rganamiz.
       #Darsimiz Rejai
 
