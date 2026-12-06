@@ -1,7 +1,7 @@
 /*
 =================== MIT TASK - B ============================
 Topshiriq sharti: 
-Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+Shunday function tuzing, u 1ta string parametrga ega bo`lsin, hamda o`sha stringda qatnashgan raqamlarni sonini bizga return qilsin.
 MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
 */
 
@@ -17,11 +17,11 @@ function countDigits(str) {
 }
 
 console.log(countDigits("ad2a54y79wet0sfgb9")); // 7 ta son bor
-console.log(countDigits("abc")); // 0  raqam yo'q
+console.log(countDigits("abc")); // 0  raqam bitta ham yo'q
 console.log(countDigits("12345")); // 5 ta son bor hammasi raqam
 console.log(countDigits("a1b2c3")); // 3 ta son bor
 console.log(countDigits("")); // 0  bo'sh string ham nol bo`lib chiqdi
-console.log(countDigits("2026-yil 7-dekabr")); //  (2,0,2,6,7) bugungi sanada 5a son bor
+console.log(countDigits("2026-yil 7-dekabr")); //  (2,0,2,6,7) bugungi sanada 5ta son bor
 
 //==================== MIT TASK - A ====================
 
