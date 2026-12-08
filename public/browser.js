@@ -33,3 +33,26 @@ document.getElementById("create-form").addEventListener("submit", function (e) {
       console.log("Iltimos, qaytadan harakat qiling!");
     });
 });
+
+document.addEventListener("click", function (e) {
+  console.log(e.target);
+  // delete operation
+  if (e.target.classList.contains("delete-me")) {
+    if (confirm("Aniq oʻchirmoqchimisiz?")) {
+      axios
+        .post("/delete-item", { id: e.target.getAttribute("data-id") })
+        .then((response) => {
+          console.log(response.data);
+          e.target.parentElement.parentElement.remove();
+        })
+        .catch((err) => {
+          console.log("Iltimos, qaytadan harakat qiling!");
+        });
+    }
+  }
+
+  //edit operation
+  if (e.target.classList.contains("edit-me")) {
+    alert("Siz oʻzgatirish tugmasini bosdingiz");
+  }
+});

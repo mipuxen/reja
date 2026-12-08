@@ -1,11 +1,66 @@
 /*
+=================== MIT TASK - C ============================
+Topshiriq sharti:
+Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin,
+hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul.
+Har bir method ishga tushgan vaqt ham log qilinsin.
+MASALAN: const shop = new Shop(4, 5, 2);
+shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud!
+shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq()
+return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
+*/
+
+// masalani yechimi:
+const moment = require("moment");
+
+class Shop {
+  constructor(non, lagmon, cola) {
+    this.non = non;
+    this.lagmon = lagmon;
+    this.cola = cola;
+  }
+
+  qoldiq() {
+    const vaqt = moment().format("HH:mm");
+    return `hozir ${vaqt}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`;
+  }
+
+  sotish(nomi, soni) {
+    const vaqt = moment().format("HH:mm");
+    if (this[nomi] === undefined) {
+      console.log(`hozir ${vaqt}da ${nomi} degan mahsulot yo'q!`);
+    } else {
+      this[nomi] -= soni;
+      console.log(`hozir ${vaqt}da ${soni}ta ${nomi} sotildi`);
+    }
+  }
+
+  qabul(nomi, soni) {
+    const vaqt = moment().format("HH:mm");
+    if (this[nomi] === undefined) {
+      console.log(`hozir ${vaqt}da ${nomi} degan mahsulot yo'q!`);
+    } else {
+      this[nomi] += soni;
+      console.log(`hozir ${vaqt}da ${soni}ta ${nomi} qabul qilindi`);
+    }
+  }
+}
+
+//hammasida vaqt ishlaydio va hozir degan sozdan keyin vaqt aytib ishlaydi
+const shop = new Shop(4, 5, 2);
+console.log(shop.qoldiq()); // 4ta non, 5ta lagmon va 2ta cola mavjud!
+shop.sotish("non", 3); // 3ta non sotildi
+shop.qabul("cola", 4); // 4ta cola qabul qilindi
+shop.sotish("banan", 3); // banan degan mahsulot yo'q! deb chiqdi.  chunki nomi undefined bolsa yoq deb chiqadigan shart berildi
+console.log(shop.qoldiq()); // 1ta non, 5ta lagmon va 6ta cola mavjud!
+
+/*
 =================== MIT TASK - B ============================
 Topshiriq sharti: 
 Shunday function tuzing, u 1ta string parametrga ega bo`lsin, hamda o`sha stringda qatnashgan raqamlarni sonini bizga return qilsin.
 MASALAN countDigits("ad2a54y79wet0sfgb9") 7ni return qiladi.
-*/
 
-// masalani yechimi:
+masalani yechimi:
 function countDigits(str) {
   let count = 0; //
   for (let i = 0; i < str.length; i++) {
@@ -23,7 +78,7 @@ console.log(countDigits("a1b2c3")); // 3 ta son bor
 console.log(countDigits("")); // 0  bo'sh string ham nol bo`lib chiqdi
 console.log(countDigits("2026-yil 7-dekabr")); //  (2,0,2,6,7) bugungi sanada 5ta son bor
 
-//==================== MIT TASK - A ====================
+==================== MIT TASK - A ====================*/
 
 /*
 
