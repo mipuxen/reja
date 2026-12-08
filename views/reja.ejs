@@ -180,6 +180,65 @@
           margin: 0 0 10px 0 !important;
         }
       }
+
+      /* pastdagi tugma uchun o`chrish va o`zgartirsh uchun :  */
+      #item-list .edit-me,
+      #item-list .delete-me {
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 10px;
+        border: 1.5px solid;
+        font-weight: 600;
+        font-size: 13px;
+        white-space: nowrap;
+        background-color: #ffffff;
+        background-repeat: no-repeat;
+        background-position: left;
+        background-size: 0% 100%;            
+        box-shadow: none;
+        transition:
+          background-size 0.35s ease,
+          color 0.35s ease,
+          transform 0.15s,
+          box-shadow 0.2s;
+      }
+
+      #item-list .edit-me {
+        color: #6a5cf6;
+        border-color: #6a5cf6;
+        background-image: linear-gradient(#6a5cf6, #6a5cf6);
+      }
+
+
+      #item-list .delete-me {
+        color: #c0392b;
+        border-color: #c0392b;
+        background-image: linear-gradient(#c0392b, #c0392b);
+      }
+
+      #item-list .edit-me:hover,
+      #item-list .delete-me:hover,
+      #item-list .edit-me:focus-visible,
+      #item-list .delete-me:focus-visible {
+        background-size: 100% 100%;
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(31, 34, 51, 0.12);
+        outline: none;
+      }
+
+      #item-list .edit-me:active,
+      #item-list .delete-me:active {
+        transform: scale(0.96);
+      }
+
+      #item-list .list-group-item.removing {
+        opacity: 0;
+        transform: translateX(30px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+            #clean-all:active { transform: scale(0.90); }
     </style>
   </head>
   <body>
@@ -228,7 +287,9 @@
         </li>
         <% }) %>
       </ul>
-
+<button id="clean-all" class="btn btn-danger" style="border-radius: 20px">
+  Hamma rejalarni oʻchirish
+</button>
       <footer class="seal">
         <span class="seal-mark">KS</span>
         <span>Khoshimov Shukhratbek &middot; 2026</span>
