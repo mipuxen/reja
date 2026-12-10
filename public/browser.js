@@ -53,6 +53,34 @@ document.addEventListener("click", function (e) {
 
   //edit operation
   if (e.target.classList.contains("edit-me")) {
-    alert("Siz oʻzgatirish tugmasini bosdingiz");
+    const item = e.target.closest("li");
+    let userInput = prompt(
+      "Oʻzgatirish kiriting",
+      e.target.closest("li").querySelector(".item-text").innerHTML,
+    );
+    if (userInput) {
+      axios
+        .post("/edit-item", {
+          id: e.target.getAttribute("data-id"),
+          new_input: userInput,
+        })
+        .then((response) => {
+          console.log(response.data);
+          e.target.closest("li").querySelector(".item-text").innerHTML =
+            userInput;
+        })
+        .catch((err) => {
+          console.log("Iltimos, qaytadan harakat qiling!");
+        });
+    }
   }
+});
+
+// delete all operation
+
+document.getElementById("clean-all").addEventListener("click", function () {
+  axios.post("/delete-all", { delete_all: true }).then((response) => {
+    alert(response.data.state);
+    document.location.reload();
+  });
 });

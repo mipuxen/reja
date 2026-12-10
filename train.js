@@ -1,4 +1,32 @@
 /*
+=================== MIT TASK - D ============================
+Topshiriq sharti:
+Shunday function tuzing, u 2ta string parametr ega bolsin,
+hamda agar har ikkala string bir hil harflardan iborat bolsa true aks holda false qaytarsin.
+MASALAN: checkContent("mitgroup", "gmtiprou") return qiladi true;
+*/
+
+// masalani yechimi:
+function checkContent(str1, str2) {
+  if (str1.length !== str2.length) {
+    return false;
+  }
+
+  const tartiblangan1 = str1.split("").sort().join("");
+  const tartiblangan2 = str2.split("").sort().join("");
+
+  return tartiblangan1 === tartiblangan2;
+}
+
+// split("") stringni harflarga ajratadi, sort() alifbo boyicha tartiblaydi, join("") yana string qiladi
+// "mitgroup" ham "gmtiprou" ham tartiblangandan keyin "gimoprtu" boladi, shuning uchun true chiqadi
+console.log(checkContent("mitgroup", "gmtiprou")); // true
+console.log(checkContent("hello", "olleh")); // true
+console.log(checkContent("salom", "salam")); // false. chunki harflari har hil
+console.log(checkContent("BRUCEWAYNE", "BRUCE")); // false. chunki uzunligi har hil bolsa darhol false qaytadigan shart berildi
+console.log(checkContent("Rafael", "RaFaeL")); // false. chunki JavaScript katta va kichik harfni har hil harf deb hisoblaydi ("F" va "f" bir hil emas)
+
+/*
 =================== MIT TASK - C ============================
 Topshiriq sharti:
 Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin,
@@ -8,9 +36,9 @@ MASALAN: const shop = new Shop(4, 5, 2);
 shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud!
 shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq()
 return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
-*/
 
-// masalani yechimi:
+
+masalani yechimi:
 const moment = require("moment");
 
 class Shop {
@@ -46,13 +74,14 @@ class Shop {
   }
 }
 
-//hammasida vaqt ishlaydio va hozir degan sozdan keyin vaqt aytib ishlaydi
+hammasida vaqt ishlaydio va hozir degan sozdan keyin vaqt aytib ishlaydi
 const shop = new Shop(4, 5, 2);
 console.log(shop.qoldiq()); // 4ta non, 5ta lagmon va 2ta cola mavjud!
 shop.sotish("non", 3); // 3ta non sotildi
 shop.qabul("cola", 4); // 4ta cola qabul qilindi
 shop.sotish("banan", 3); // banan degan mahsulot yo'q! deb chiqdi.  chunki nomi undefined bolsa yoq deb chiqadigan shart berildi
 console.log(shop.qoldiq()); // 1ta non, 5ta lagmon va 6ta cola mavjud!
+*/
 
 /*
 =================== MIT TASK - B ============================
