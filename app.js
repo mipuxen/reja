@@ -37,6 +37,7 @@ app.post("/create-item", (req, res) => {
     res.json(data.ops[0]);
   });
 });
+
 app.post("/delete-item", (req, res) => {
   const id = req.body.id;
   db.collection("plans").deleteOne(
@@ -45,6 +46,26 @@ app.post("/delete-item", (req, res) => {
       res.json({ state: "success" });
     },
   );
+});
+
+app.post("/edit-item", (req, res) => {
+  const data = req.body;
+  console.log(data);
+  db.collection("plans").findOneAndUpdate(
+    { _id: new mongodb.ObjectId(data.id) }, // qaysi reja / id bo'yicha
+    { $set: { reja: data.new_input } }, // yangi matn
+    function (err, data) {
+      res.json({ state: "success" }); // javob
+    },
+  );
+});
+
+app.post("/delete-all", (req, res) => {
+  if (req.body.delete_all) {
+    db.collection("plans").deleteMany(function () {
+      res.json({ state: "Hamma rejalar oʻchirildi" });
+    });
+  }
 });
 
 app.get("/", (req, res) => {
