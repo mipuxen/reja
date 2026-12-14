@@ -27,7 +27,7 @@ console.log(checkContent("BRUCEWAYNE", "BRUCE")); // false. chunki uzunligi har 
 console.log(checkContent("Rafael", "RaFaeL")); // false. chunki JavaScript katta va kichik harfni har hil harf deb hisoblaydi ("F" va "f" bir hil emas)
 
 /*
-=================== MIT TASK - C ============================
+================= MIT TASK - C =====================
 Topshiriq sharti:
 Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin,
 hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul.
