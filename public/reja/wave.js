@@ -30,10 +30,19 @@
   let lastMove = 0;
   let lastBubble = 0;
 
-  function splash(x, y) {
+  // matn, input va tugmalar turgan markaz (+30px) — u yerda ovoz chiqmaydi
+  const page = document.querySelector(".page");
+  function inCenter(x, target) {
+    if (target && target.closest && target.closest("button, input, textarea, a, label, li, form")) return true;
+    if (!page) return false;
+    const r = page.getBoundingClientRect();
+    return x > r.left - 30 && x < r.right + 30;
+  }
+
+  function splash(x, y, target) {
     const now = performance.now();
     ripples.push({ x, y, born: now, big: true });
-    if (now - lastBubble < 900) return;
+    if (inCenter(x, target) || now - lastBubble < 900) return;
     const snd = window.eagleSound;
     if (snd && snd.isMuted()) return;
     lastBubble = now;
@@ -41,6 +50,11 @@
     const p = bubble.play();
     if (p && p.catch) p.catch(() => {});
   }
+
+  addEventListener("reja-mute", () => {
+    bubble.pause();
+    bubble.currentTime = 0;
+  });
 
   addEventListener("resize", resize);
   addEventListener("pointermove", (e) => {
@@ -51,7 +65,7 @@
     const idle = now - lastMove > 2000;
     lastMove = now;
     if (idle) {
-      splash(e.clientX, e.clientY);
+      splash(e.clientX, e.clientY, e.target);
       lastRipple = now;
       return;
     }
@@ -63,7 +77,7 @@
   });
   addEventListener("pointerdown", (e) => {
     if (e.target.classList && e.target.classList.contains("eagle")) return;
-    splash(e.clientX, e.clientY);
+    splash(e.clientX, e.clientY, e.target);
   });
   document.addEventListener("pointerleave", () => {
     mouse.power = 0;
