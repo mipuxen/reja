@@ -5,7 +5,6 @@
 
 .page.active {
   display: block;
-  animation: page_in 0.45s ease;
 }
 
 #home.active {
@@ -13,17 +12,6 @@
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-}
-
-@keyframes page_in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .sec {
