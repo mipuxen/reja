@@ -23,12 +23,38 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  // pufak ovozi: katta to'lqin bilan birga chalinadi
+  const bubble = new Audio("/reja/bubble.mp3");
+  bubble.preload = "auto";
+  bubble.volume = 0.45;
+  let lastMove = 0;
+  let lastBubble = 0;
+
+  function splash(x, y) {
+    const now = performance.now();
+    ripples.push({ x, y, born: now, big: true });
+    if (now - lastBubble < 900) return;
+    const snd = window.eagleSound;
+    if (snd && snd.isMuted()) return;
+    lastBubble = now;
+    bubble.currentTime = 0;
+    const p = bubble.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
   addEventListener("resize", resize);
   addEventListener("pointermove", (e) => {
     mouse.tx = e.clientX;
     mouse.ty = e.clientY;
     mouse.power = 1;
     const now = performance.now();
+    const idle = now - lastMove > 2000;
+    lastMove = now;
+    if (idle) {
+      splash(e.clientX, e.clientY);
+      lastRipple = now;
+      return;
+    }
     if (now - lastRipple > 140) {
       ripples.push({ x: e.clientX, y: e.clientY, born: now });
       if (ripples.length > 8) ripples.shift();
@@ -36,7 +62,8 @@
     }
   });
   addEventListener("pointerdown", (e) => {
-    ripples.push({ x: e.clientX, y: e.clientY, born: performance.now(), big: true });
+    if (e.target.classList && e.target.classList.contains("eagle")) return;
+    splash(e.clientX, e.clientY);
   });
   document.addEventListener("pointerleave", () => {
     mouse.power = 0;
