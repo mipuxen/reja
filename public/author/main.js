@@ -1,15 +1,36 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function animateBars() {
+  const values = document.querySelectorAll(".left3_value");
   document.querySelectorAll(".left3_inline").forEach((bar, i) => {
     const width = getComputedStyle(bar).width;
+    const delay = 300 + i * 120;
     bar.animate([{ width: "0px" }, { width }], {
       duration: 1200,
-      delay: 300 + i * 120,
+      delay,
       easing: "cubic-bezier(.2,.8,.2,1)",
       fill: "backwards",
     });
+    if (values[i]) countUp(values[i], 1200, delay);
   });
+}
+
+// foiz 0 dan qiymatgacha sanaydi
+function countUp(el, duration, delay) {
+  const target = parseInt(el.textContent, 10);
+  if (isNaN(target)) return;
+  const suffix = el.textContent.trim().replace(/^\d+/, "");
+  el.textContent = "0" + suffix;
+  setTimeout(() => {
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, delay);
 }
 
 function floatShapes() {
@@ -32,7 +53,7 @@ function floatShapes() {
 
 function revealOnScroll() {
   const items = document.querySelectorAll(
-    ".upper_left, .upper_right, .bottom_text, .bottom_text2, .container, .left1, .left2, .left3, .left4, .left5"
+    ".left1, .left2, .left3, .left4, .left5"
   );
   const observer = new IntersectionObserver(
     (entries) => {

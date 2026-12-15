@@ -27,8 +27,14 @@
 
     <link rel="stylesheet" href="/author/main.css" />
     <link rel="stylesheet" href="/author/pages.css" />
+    <link rel="stylesheet" href="/author/theme.css" />
   </head>
   <body>
+    <script>
+      try {
+        if (localStorage.getItem("author-theme") === "dark") document.body.classList.add("dark");
+      } catch (e) {}
+    </script>
     <div class="frame">
       <div class="main_frame">
         <div class="left_frame">
@@ -266,7 +272,7 @@
           <%- include("author_pages") %>
         </div>
         <div class="right_frame">
-          <div class="top"><img src="/author/btn_icon/contrast.svg" /></div>
+          <button class="top" id="theme-toggle" title="Dark mode"><img src="/author/btn_icon/contrast.svg" /></button>
           <div class="main">
             <button class="right_icons active" data-page="home" data-title="Home"><img src="/author/btn_icon/home_icon.svg" /></button>
             <button class="right_icons" data-page="services" data-title="Services"><img src="/author/btn_icon/services.svg" /></button>
@@ -280,5 +286,7 @@
     </div>
     <script src="/author/main.js"></script>
     <script src="/author/pages.js"></script>
+    <script src="/author/theme.js"></script>
+    <script src="/author/build.js"></script>
   </body>
 </html>

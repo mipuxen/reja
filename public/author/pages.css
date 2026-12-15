@@ -604,3 +604,82 @@ button.right_icons {
 .center_frame:has(#home.active) .copyright {
   display: none;
 }
+
+/* home qurilishi */
+.build_hidden {
+  opacity: 0;
+}
+
+.build_in {
+  animation: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.build_fade {
+  animation-name: build_fade;
+}
+
+.build_left {
+  animation-name: build_left;
+}
+
+.build_right {
+  animation-name: build_right;
+}
+
+.build_up {
+  animation-name: build_up;
+}
+
+.build_pop {
+  animation-name: build_pop;
+}
+
+@keyframes build_fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes build_left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+}
+
+@keyframes build_right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes build_up {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+}
+
+@keyframes build_pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: #ffb400;
+  animation: caret_blink 0.8s steps(1) infinite;
+}
+
+@keyframes caret_blink {
+  50% {
+    opacity: 0;
+  }
+}

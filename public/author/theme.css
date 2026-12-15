@@ -1,0 +1,129 @@
+/* qorong'u rejim */
+.top {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.top:hover {
+  transform: rotate(180deg);
+}
+
+body,
+.frame,
+.left_frame,
+.right_frame,
+.upper_middle,
+.container,
+.plan,
+.review,
+.timeline,
+.post,
+.form_box,
+.info_card,
+.copyright,
+.right_icons {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+body.dark {
+  background: #18191a;
+  color: #e4e6eb;
+}
+
+body.dark .frame {
+  background-color: #18191a;
+}
+
+body.dark .main_frame .left_frame,
+body.dark .right_frame,
+body.dark .upper_middle,
+body.dark .container,
+body.dark .plan,
+body.dark .review,
+body.dark .timeline,
+body.dark .post,
+body.dark .form_box,
+body.dark .info_card,
+body.dark .copyright {
+  background-color: #242526;
+}
+
+body.dark .left1-2,
+body.dark .left1-3claer,
+body.dark .main_frame .left_frame .left2 .left2_state .left2_value,
+body.dark .left3_header,
+body.dark .upper_1,
+body.dark .bottom_text,
+body.dark .cont_htext,
+body.dark .sec_title,
+body.dark .plan_name,
+body.dark .plan_price,
+body.dark .plan_list li,
+body.dark .review_title,
+body.dark .review_name,
+body.dark .tl_title,
+body.dark .tl_role,
+body.dark .post_title,
+body.dark .cat,
+body.dark .copyright {
+  color: #fafafa;
+}
+
+body.dark .left3_text,
+body.dark .left3_value,
+body.dark .left5_state,
+body.dark .upper_2,
+body.dark .bottom_text2,
+body.dark .cont_text,
+body.dark .sec_desc,
+body.dark .plan_text,
+body.dark .plan_list li.off,
+body.dark .review_text,
+body.dark .review_role,
+body.dark .tl_text,
+body.dark .post_text,
+body.dark .form_box label,
+body.dark .info_row {
+  color: #a8a8a8;
+}
+
+body.dark .cat.active,
+body.dark .cat:hover {
+  color: #ffb400;
+}
+
+body.dark .main_frame .left_frame .line,
+body.dark .plan_list li,
+body.dark .tl_item {
+  border-color: #3a3b3c;
+}
+
+body.dark .right_icons,
+body.dark .form_box input,
+body.dark .form_box textarea {
+  background-color: #3a3b3c;
+  color: #fafafa;
+}
+
+body.dark .right_icons.active {
+  background-color: #ffb400;
+}
+
+body.dark .right_icons:not(.active) img,
+body.dark .top img,
+body.dark .copyright img,
+body.dark .plan_list li.off img {
+  filter: invert(1);
+}
+
+body.dark .right_icons::before {
+  background: #fafafa;
+  color: #2b2b2b;
+}
+
+body.dark .right_icons::after {
+  border-top-color: #fafafa;
+}
