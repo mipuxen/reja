@@ -1,0 +1,161 @@
+<% const desc = "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. lorem ipsum"; %>
+<% const lorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Amet dapibus nibh ut faucibus nunc, egestas id amet porttitor. Pulvinar quisque sed amet, nulla nunc. Eleifend sodales posuere fusce tempus etiam et pellentesque. Molestie risus enim neque eget dui."; %>
+<% const review = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae nulla diam in ac dictum a urna viverra morbi. Morbi donec amet...."; %>
+
+<section class="page" id="services">
+  <div class="sec">
+    <div class="sec_title">Price plans</div>
+    <div class="sec_desc"><%= desc %></div>
+    <div class="plans">
+      <% [
+        { name: "silver", price: "$0.00", on: 2 },
+        { name: "gold", price: "$50.00", on: 4, popular: true },
+        { name: "dimond", price: "$80.00", on: 8 },
+      ].forEach(function (plan) { %>
+      <div class="plan<%= plan.popular ? ' popular' : '' %>">
+        <% if (plan.popular) { %><div class="plan_badge">most popular</div><% } %>
+        <div class="plan_name"><%= plan.name %></div>
+        <div class="plan_price"><%= plan.price %><span>/hour</span></div>
+        <div class="plan_text">For most businesses that want to<br />optimize web queries</div>
+        <ul class="plan_list">
+          <% ["UI Design", "web development", "logo design", "seo optimization", "wordPress integration", "5 Websites", "unlimited user", "20 gB bandwith"].forEach(function (item, i) { %>
+          <li class="<%= i < plan.on ? '' : 'off' %>">
+            <img src="/author/icon/<%= i < plan.on ? 'check' : 'close' %>.svg" /><%= item %>
+          </li>
+          <% }) %>
+        </ul>
+        <button class="order_btn">ORDER NOW</button>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec_title">Recommendations</div>
+    <div class="sec_desc"><%= desc %></div>
+    <div class="reviews">
+      <% [
+        { title: "Great Quality!", name: "James Gouse", role: "Graphic Designer" },
+        { title: "Amazing work!", name: "Tiana Philips", role: "Photographer" },
+        { title: "Great Quality!", name: "Talan Westervelt", role: "Business man" },
+      ].forEach(function (r, i) { %>
+      <div class="review">
+        <div class="stars"><% for (let s = 0; s < 5; s++) { %><img src="/author/icon/star.svg" /><% } %></div>
+        <div class="review_title"><%= r.title %></div>
+        <div class="review_text"><%= review %></div>
+        <div class="review_user">
+          <img src="/author/review/<%= i + 1 %>.jpg" />
+          <div>
+            <div class="review_name"><%= r.name %></div>
+            <div class="review_role"><%= r.role %></div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <div class="dots"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<section class="page" id="cv">
+  <% [
+    { title: "Education", items: ["University of Toronto", "Programming Course", "Web developer courses"] },
+    { title: "Work History", items: ["Lead Web Designer", "Junior Web Designer", "Senior Web Designer"] },
+  ].forEach(function (block) { %>
+  <div class="sec">
+    <div class="sec_title"><%= block.title %></div>
+    <div class="sec_desc"><%= desc %></div>
+    <div class="timeline">
+      <% block.items.forEach(function (item) { %>
+      <div class="tl_item">
+        <div class="tl_left">
+          <div class="tl_title"><%= item %></div>
+          <div class="tl_role">Student</div>
+          <div class="tl_date">Jan 1016 - Dec 2021</div>
+        </div>
+        <div class="tl_right">
+          <div class="tl_title">Certificate of web training</div>
+          <div class="tl_text"><%= lorem %></div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+  <% }) %>
+</section>
+
+<section class="page" id="portfolio">
+  <div class="sec">
+    <div class="sec_title">Portfolio</div>
+    <div class="sec_desc"><%= desc %></div>
+    <div class="categories">
+      <button class="cat active" data-cat="all">All categories</button>
+      <button class="cat" data-cat="ui">UI Design</button>
+      <button class="cat" data-cat="web">Web Templates</button>
+      <button class="cat" data-cat="logo">Logo</button>
+      <button class="cat" data-cat="brand">Branding</button>
+    </div>
+    <div class="works">
+      <% ["web", "brand", "brand", "ui", "logo", "brand", "logo", "web", "brand"].forEach(function (cat, i) { %>
+      <a class="work" data-cat="<%= cat %>" href="/author/portfolio/<%= i + 1 %>.jpg" target="_blank">
+        <img src="/author/portfolio/<%= i + 1 %>.jpg" />
+        <span class="work_hover"><img src="/author/icon/link.svg" /></span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="blog">
+  <div class="sec">
+    <div class="sec_title">Blog</div>
+    <div class="sec_desc"><%= desc %></div>
+    <div class="posts">
+      <% ["How to make web tempates", "make Business card", "How to make Flyer Design"].forEach(function (title, i) { %>
+      <div class="post">
+        <img src="/author/portfolio/<%= i + 1 %>.jpg" />
+        <div class="post_body">
+          <div class="post_title"><%= title %></div>
+          <div class="post_text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae nulla diam in ac dictum a urna</div>
+          <a class="learn_more" href="#">Learn more ›</a>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="contact">
+  <div class="contact_row">
+    <div class="contact_form">
+      <div class="sec_title">Leave us your info</div>
+      <form class="form_box" onsubmit="return false">
+        <label>Your Full Name ( Required)<input type="text" required /></label>
+        <label>Your Email ( Required)<input type="email" required /></label>
+        <label>Subject<input type="text" /></label>
+        <label>Your Message<textarea></textarea></label>
+        <button class="send_btn" type="submit">send message</button>
+      </form>
+    </div>
+    <div class="contact_info">
+      <div class="sec_title">Contact information</div>
+      <% [
+        { icon: "location", rows: [["Country:", "Bangladesh"], ["City:", "Dhaka"], ["Streat:", "35 vhatara, Badda"]] },
+        { icon: "mail", rows: [["Email:", "youremail@gmail.com"], ["Skype:", "@yourusername"], ["Telegram:", "@yourusername"]] },
+        { icon: "mobile", rows: [["Support services:", "15369"], ["Office:", "+58 (021)356 587 235"], ["Personal:", "+58 (021)356 587 235"]] },
+      ].forEach(function (card) { %>
+      <div class="info_card">
+        <div class="info_icon"><img src="/author/icon/<%= card.icon %>.svg" /></div>
+        <% card.rows.forEach(function (row) { %>
+        <div class="info_row"><span><%= row[0] %></span><span><%= row[1] %></span></div>
+        <% }) %>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+  <div class="map"></div>
+</section>
+
+<div class="copyright">
+  <img src="/author/icon/copyright.svg" />2021 All Rights Reserved.Ojjomedia
+</div>

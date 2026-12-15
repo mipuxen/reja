@@ -26,6 +26,7 @@
     <!-- Main CSS -->
 
     <link rel="stylesheet" href="/author/main.css" />
+    <link rel="stylesheet" href="/author/pages.css" />
   </head>
   <body>
     <div class="frame">
@@ -172,6 +173,7 @@
           <div class="line"></div>
         </div>
         <div class="center_frame">
+          <section class="page active" id="home">
           <div class="upper_middle">
             <div class="circle"><img src="/author/icon/15.svg" /></div>
             <div class="circle2"><img src="/author/icon/16.svg" /></div>
@@ -260,20 +262,23 @@
               </div>
             </div>
           </div>
+          </section>
+          <%- include("author_pages") %>
         </div>
         <div class="right_frame">
           <div class="top"><img src="/author/btn_icon/contrast.svg" /></div>
           <div class="main">
-            <div class="right_icon"><img src="/author/btn_icon/home.svg" /></div>
-            <div class="right_icons"><img src="/author/btn_icon/services.svg" /></div>
-            <div class="right_icons"><img src="/author/btn_icon/cv.svg" /></div>
-            <div class="right_icons"><img src="/author/btn_icon/portfolio.svg" /></div>
-            <div class="right_icons"><img src="/author/btn_icon/blog.svg" /></div>
-            <div class="right_icons"><img src="/author/btn_icon/contact.svg" /></div>
+            <button class="right_icons active" data-page="home" data-title="Home"><img src="/author/btn_icon/home_icon.svg" /></button>
+            <button class="right_icons" data-page="services" data-title="Services"><img src="/author/btn_icon/services.svg" /></button>
+            <button class="right_icons" data-page="cv" data-title="CV"><img src="/author/btn_icon/cv.svg" /></button>
+            <button class="right_icons" data-page="portfolio" data-title="Portfolio"><img src="/author/btn_icon/portfolio.svg" /></button>
+            <button class="right_icons" data-page="blog" data-title="Blog"><img src="/author/btn_icon/blog.svg" /></button>
+            <button class="right_icons" data-page="contact" data-title="Contact"><img src="/author/btn_icon/contact.svg" /></button>
           </div>
         </div>
       </div>
     </div>
     <script src="/author/main.js"></script>
+    <script src="/author/pages.js"></script>
   </body>
 </html>

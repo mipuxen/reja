@@ -23,13 +23,13 @@ select {
 .frame .main_frame {
   position: relative;
   width: 1440px;
-  height: 1312px;
+  min-height: 1312px;
   display: flex;
   flex-direction: row;
 }
 
 .frame .main_frame .left_frame {
-  height: 1315px;
+  min-height: 1315px;
   width: 305px;
   position: relative;
   background-color: white;
@@ -279,11 +279,7 @@ select {
 }
 
 .center_frame {
-  height: 1256px;
   width: 975px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
   margin-right: 22px;
   margin-left: 34px;
   margin-top: -2px;
@@ -432,7 +428,7 @@ select {
 
 .right_frame {
   position: relative;
-  height: 1315px;
+  min-height: 1315px;
   width: 108px;
   background-color: white;
   display: flex;
