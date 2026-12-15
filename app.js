@@ -60,6 +60,17 @@ app.post("/edit-item", (req, res) => {
   );
 });
 
+app.post("/done-item", (req, res) => {
+  const data = req.body;
+  db.collection("plans").findOneAndUpdate(
+    { _id: new mongodb.ObjectId(data.id) }, // qaysi reja
+    { $set: { done: Boolean(data.done) } }, // bajarildi / bajarilmadi
+    function (err, data) {
+      res.json({ state: "success" });
+    },
+  );
+});
+
 app.post("/delete-all", (req, res) => {
   if (req.body.delete_all) {
     db.collection("plans").deleteMany(function () {
