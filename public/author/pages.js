@@ -31,13 +31,16 @@ if (location.hash) openPage(location.hash.slice(1));
 (function buttonsIn() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const STEP = 420;
-  const items = [document.getElementById("theme-toggle"), ...navButtons].filter(Boolean);
-  items.forEach((el) => (el.style.opacity = 0));
+  const all = [document.getElementById("theme-toggle"), ...navButtons].filter(Boolean);
+  all.forEach((el) => (el.style.opacity = 0));
 
   let started = false;
   function start() {
     if (started) return;
     started = true;
+    // bosilgan menyu birinchi chiqadi
+    const active = all.find((el) => el.classList.contains("active"));
+    const items = active ? [active, ...all.filter((el) => el !== active)] : all;
     items.forEach((el, i) => {
       setTimeout(() => {
         el.style.opacity = "";
