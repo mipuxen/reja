@@ -160,14 +160,31 @@
   }
 
   const list = document.getElementById("item-list");
+  const isEmpty = () => !!list && list.children.length === 0;
+
+  // reja yo'q paytda burgut sahifa bo'ylab aylanib uchib yuradi
+  const wander = { x: 0, y: 0, next: 0 };
+  function pickWander(now) {
+    wander.x = 60 + Math.random() * Math.max(innerWidth - 120, 1);
+    wander.y = 70 + Math.random() * Math.max(innerHeight - 160, 1);
+    wander.next = now + 2200 + Math.random() * 1800;
+  }
+  function startWander() {
+    if (reduce) return;
+    takeOff();
+    pickWander(performance.now());
+  }
+
   if (list) {
     new MutationObserver((muts) => {
       if (muts.some((m) => m.addedNodes.length)) onNewPlan();
+      else if (isEmpty()) startWander();
     }).observe(list, { childList: true });
   }
 
   NAMES.forEach((n) =>
     IM[n].addEventListener("click", () => {
+      if (isEmpty()) return pickWander(performance.now());
       if (mode === "perched") upUntil = performance.now() + 160;
       flapping = 1;
       flapT = 0.8;
@@ -195,6 +212,12 @@
       pos.x = p.x;
       pos.y = p.y;
       mode = "perched";
+    } else if (mode === "flying" && isEmpty()) {
+      if (now > wander.next || Math.hypot(wander.x - pos.x, wander.y - pos.y) < 40) pickWander(now);
+      vel.x += ((wander.x - pos.x) * 2.2 - vel.x * 1.6) * dt;
+      vel.y += ((wander.y - pos.y) * 2.2 - vel.y * 1.6) * dt;
+      pos.x += vel.x * dt;
+      pos.y += vel.y * dt;
     } else if (mode === "flying") {
       const narrow = innerWidth < 700;
       const tx = innerWidth * (narrow ? 0.62 : 0.72) + Math.sin(t * 0.55) * (narrow ? 50 : 140);
@@ -288,6 +311,7 @@
       perchFrac = fracFor(perch);
     } else {
       setTimeout(() => {
+        if (isEmpty()) return startWander();
         flapping = 1;
         flapT = 1;
         startLanding(perches[0]);
