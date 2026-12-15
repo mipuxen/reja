@@ -55,38 +55,22 @@
               </a>
               <a class="link_href" href="">
                 <div class="icon">
-<<<<<<< HEAD
-                  <img src="icon/twitter.svg" class="icon-1" />
-=======
-                  <img src="/author/icon/twitter.svg" class="icon_1" />
->>>>>>> c72f1c0 (BRR: fix icon paths and connect hero text to user.json)
+                  <img src="/author/icon/twitter.svg" class="icon-1" />
                 </div>
               </a>
               <a class="link_href" href="">
                 <div class="icon">
-<<<<<<< HEAD
-                  <img src="icon/inkedin.svg" class="icon-1" />
-=======
-                  <img src="/author/icon/linkedin.svg" class="icon_1" />
->>>>>>> c72f1c0 (BRR: fix icon paths and connect hero text to user.json)
+                  <img src="/author/icon/inkedin.svg" class="icon-1" />
                 </div>
               </a>
               <a class="link_href" href="">
                 <div class="icon">
-<<<<<<< HEAD
-                  <img src="icon/youtube.svg" class="icon-1" />
-=======
-                  <img src="/author/icon/youtube.svg" class="icon_1" />
->>>>>>> c72f1c0 (BRR: fix icon paths and connect hero text to user.json)
+                  <img src="/author/icon/youtube.svg" class="icon-1" />
                 </div>
               </a>
               <a class="link_href" href="">
                 <div class="icon">
-<<<<<<< HEAD
-                  <img src="icon/Dribbble.svg" class="icon-1" />
-=======
-                  <img src="/author/icon/Dribbble.svg" class="icon_1" />
->>>>>>> c72f1c0 (BRR: fix icon paths and connect hero text to user.json)
+                  <img src="/author/icon/dribbble.svg" class="icon-1" />
                 </div>
               </a>
             </div>
@@ -179,39 +163,11 @@
           <div class="line"></div>
           <div class="left5">
             <div class="left3_header">Extra Skills</div>
-<<<<<<< HEAD
+            <% user.extra_skills.forEach(function (skill) { %>
             <div class="left5_state">
-              <img class="left5_icon" src="icon/icons.svg" />Bootstrap,
-              Materialize
+              <img class="left5_icon" src="/author/icon/icons.svg" /><%= skill %>
             </div>
-            <div class="left5_state">
-              <img class="left5_icon" src="icon/icons.svg" />Stylus, Sass, Less
-            </div>
-            <div class="left5_state">
-              <img class="left5_icon" src="icon/icons.svg" />Gulp, Webpack,
-              Grunt
-            </div>
-            <div class="left5_state">
-              <img class="left5_icon" src="icon/icons.svg" />
-              GIT Knowledge
-=======
-            <div class="left_5_state">
-              <img class="left_5_icon" src="/author/icon/icons.svg" /><%=
-              user.extra_skills[0] %>
-            </div>
-            <div class="left_5_state">
-              <img class="left_5_icon" src="/author/icon/icons.svg" /><%=
-              user.extra_skills[1] %>
-            </div>
-            <div class="left_5_state">
-              <img class="left_5_icon" src="/author/icon/icons.svg" /><%=
-              user.extra_skills[2] %>
-            </div>
-            <div class="left_5_state">
-              <img class="left_5_icon" src="/author/icon/icons.svg" /><%=
-              user.extra_skills[3] %>
->>>>>>> c72f1c0 (BRR: fix icon paths and connect hero text to user.json)
-            </div>
+            <% }) %>
           </div>
           <div class="line"></div>
         </div>
