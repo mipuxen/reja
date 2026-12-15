@@ -27,22 +27,42 @@ document.querySelectorAll(".cat").forEach((cat) => {
 
 if (location.hash) openPage(location.hash.slice(1));
 
-// o'ng tugmalar tepadan pastga bittalab otilib chiqadi
+// o'ng tugmalar: home'da agentlar tugagach, sekin bittalab chiqadi
 (function buttonsIn() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const STEP = 260;
-  const items = [document.getElementById("theme-toggle"), ...navButtons].filter(Boolean);
-  items.forEach((el, i) => {
-    el.animate(
-      [
-        { opacity: 0, transform: "scale(0)" },
-        { opacity: 1, transform: "scale(1.25)", offset: 0.6 },
-        { opacity: 1, transform: "scale(1)" },
-      ],
-      { duration: 480, delay: 200 + i * STEP, easing: "cubic-bezier(.2,.9,.3,1.3)", fill: "backwards" }
-    );
-    if (!el.dataset.page) return;
-    setTimeout(() => el.classList.add("peek"), 200 + i * STEP + 250);
-    setTimeout(() => el.classList.remove("peek"), 200 + i * STEP + 250 + STEP);
-  });
+  const STEP = 420;
+  const all = [document.getElementById("theme-toggle"), ...navButtons].filter(Boolean);
+  all.forEach((el) => (el.style.opacity = 0));
+
+  let started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    // bosilgan menyu birinchi, keyin ikki tarafga to'lqin
+    const center = Math.max(0, all.findIndex((el) => el.classList.contains("active")));
+    all.forEach((el, idx) => {
+      const i = Math.abs(idx - center);
+      setTimeout(() => {
+        el.style.opacity = "";
+        el.animate(
+          [
+            { opacity: 0, transform: "scale(0)" },
+            { opacity: 1, transform: "scale(1.3)", offset: 0.6 },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 650, easing: "cubic-bezier(.2,.9,.3,1.3)" }
+        );
+        if (!el.dataset.page) return;
+        setTimeout(() => el.classList.add("peek"), 300);
+        setTimeout(() => el.classList.remove("peek"), 300 + STEP);
+      }, i * STEP);
+    });
+  }
+
+  if (document.getElementById("home").classList.contains("active")) {
+    document.addEventListener("agents:done", start);
+    setTimeout(start, 9000);
+  } else {
+    window.addEventListener("load", () => setTimeout(start, 200));
+  }
 })();
