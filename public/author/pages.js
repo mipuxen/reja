@@ -38,10 +38,10 @@ if (location.hash) openPage(location.hash.slice(1));
   function start() {
     if (started) return;
     started = true;
-    // bosilgan menyu birinchi chiqadi
-    const active = all.find((el) => el.classList.contains("active"));
-    const items = active ? [active, ...all.filter((el) => el !== active)] : all;
-    items.forEach((el, i) => {
+    // bosilgan menyu birinchi, keyin ikki tarafga to'lqin
+    const center = Math.max(0, all.findIndex((el) => el.classList.contains("active")));
+    all.forEach((el, idx) => {
+      const i = Math.abs(idx - center);
       setTimeout(() => {
         el.style.opacity = "";
         el.animate(
