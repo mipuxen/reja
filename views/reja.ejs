@@ -49,7 +49,7 @@
         color: #1f2233;
       }
 
-      .title span {
+      .title .va {
         color: #6a5cf6;
         font-style: italic;
       }
@@ -232,13 +232,71 @@
       }
 
             #clean-all:active { transform: scale(0.90); }
+      /* burgut */
+      .bird {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        --bs: 130px;
+        z-index: 55;
+        pointer-events: none;
+        will-change: transform;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+
+      .bird.ready {
+        opacity: 1;
+      }
+
+      .rig {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .eagle {
+        position: absolute;
+        display: block;
+        max-width: none;
+        height: auto;
+        pointer-events: auto;
+        cursor: pointer;
+        -webkit-user-drag: none;
+        user-select: none;
+        filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.25));
+        will-change: transform, opacity;
+        opacity: 0;
+      }
+
+      header.text-center {
+        padding-top: 70px;
+      }
+
+      @media (max-width: 576px) {
+        .bird {
+          --bs: 96px;
+        }
+      }
     </style>
   </head>
   <body>
+    <div class="bird" id="bird" aria-hidden="true">
+      <div class="rig">
+        <img class="eagle" id="eagleFly" src="/reja/eagle/eagle-fly.webp" alt="" draggable="false" />
+        <img class="eagle" id="eagleLand" src="/reja/eagle/eagle-land.webp" alt="" draggable="false" />
+        <img class="eagle" id="eagleUp" src="/reja/eagle/eagle-up.webp" alt="" draggable="false" />
+        <img class="eagle" id="eagleStand" src="/reja/eagle/eagle-stand.webp" alt="" draggable="false" />
+      </div>
+    </div>
     <div class="container page">
       <header class="text-center mb-5">
         <p class="eyebrow mb-2">KUNDALIK REJA</p>
-        <h1 class="title mb-0">Reja <span>va</span> Maqsadlar</h1>
+        <h1 class="title mb-0"><span class="perch" data-perch="reja">Reja</span> <span class="va">va</span> <span class="perch" data-perch="maqsad">Maqsadlar</span></h1>
         <div class="line"></div>
       </header>
 
@@ -287,5 +345,6 @@
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js" integrity="sha512-Ml1VSBN6EvztM6zQK5FonKCmVH0+B41XRNBudijG+BSfhBhBFzXHphiMbjuTklwUQz0iw5714Ywaw8PO4N1Z1g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/browser.js"></script>
+    <script src="/reja/eagle.js"></script>
   </body>
 </html>
