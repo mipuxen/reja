@@ -480,6 +480,49 @@
       .sound-toggle:hover {
         opacity: 1;
       }
+
+      /* futer: SH monogramma */
+      .seal {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 40px 0 24px;
+        color: #8d90a6;
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+
+      .seal-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1.5px solid #f5a623;
+        color: #f5a623;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.12);
+        transition: transform 0.4s ease;
+      }
+
+      .seal:hover .seal-mark {
+        transform: rotate(360deg);
+      }
+
+      body.dark .seal {
+        color: #b4b7cc;
+      }
+
+      body.dark .seal-mark {
+        color: #ffb94a;
+        border-color: #ffb94a;
+        box-shadow: 0 0 0 4px rgba(255, 185, 74, 0.14);
+      }
     </style>
   </head>
   <body>
@@ -543,6 +586,10 @@
 <button id="clean-all" class="btn btn-danger" style="border-radius: 20px">
   Hamma rejalarni oʻchirish
 </button>
+      <footer class="seal">
+        <span class="seal-mark">SH</span>
+        <span>Khoshimov Shuhratbek &middot; &copy; 2026</span>
+      </footer>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js" integrity="sha512-Ml1VSBN6EvztM6zQK5FonKCmVH0+B41XRNBudijG+BSfhBhBFzXHphiMbjuTklwUQz0iw5714Ywaw8PO4N1Z1g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/browser.js"></script>
