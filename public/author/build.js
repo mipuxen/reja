@@ -120,6 +120,7 @@
     await sleep(500);
     layer.remove();
     status.remove();
+    document.dispatchEvent(new Event("agents:done"));
   }
 
   window.addEventListener("load", () => setTimeout(run, 150));
