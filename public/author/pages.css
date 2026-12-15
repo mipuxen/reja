@@ -89,12 +89,14 @@ button.right_icons {
 }
 
 .right_icons.active::before,
+.right_icons.peek::before,
 .right_icons:hover::before {
   opacity: 1;
   transform: translateX(-50%);
 }
 
 .right_icons.active::after,
+.right_icons.peek::after,
 .right_icons:hover::after {
   opacity: 1;
 }
