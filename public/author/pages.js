@@ -6,31 +6,6 @@ function openPage(name) {
   pages.forEach((page) => page.classList.toggle("active", page.id === name));
   navButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.page === name));
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (name !== "home") popIn(document.getElementById(name));
-}
-
-// bo'lim elementlari tepadan pastga ketma-ket otilib chiqadi
-const POP_ITEMS =
-  ".sec_title, .sec_desc, .plan, .review, .dots, .tl_item, .categories, .work:not(.hide), .post, .form_box label, .send_btn, .info_card, .map";
-
-function popIn(page) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const items = [...page.querySelectorAll(POP_ITEMS), document.querySelector(".copyright")].filter(Boolean);
-  items.sort((a, b) => {
-    const ra = a.getBoundingClientRect();
-    const rb = b.getBoundingClientRect();
-    return ra.top - rb.top || ra.left - rb.left;
-  });
-  items.forEach((el, i) => {
-    el.animate(
-      [
-        { opacity: 0, transform: "scale(0.4) translateY(30px)" },
-        { opacity: 1, transform: "scale(1.06) translateY(-4px)", offset: 0.7 },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 420, delay: i * 55, easing: "cubic-bezier(.2,.9,.3,1.2)", fill: "backwards" }
-    );
-  });
 }
 
 navButtons.forEach((btn) => {
@@ -51,3 +26,23 @@ document.querySelectorAll(".cat").forEach((cat) => {
 });
 
 if (location.hash) openPage(location.hash.slice(1));
+
+// o'ng tugmalar tepadan pastga bittalab otilib chiqadi
+(function buttonsIn() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const STEP = 260;
+  const items = [document.getElementById("theme-toggle"), ...navButtons].filter(Boolean);
+  items.forEach((el, i) => {
+    el.animate(
+      [
+        { opacity: 0, transform: "scale(0)" },
+        { opacity: 1, transform: "scale(1.25)", offset: 0.6 },
+        { opacity: 1, transform: "scale(1)" },
+      ],
+      { duration: 480, delay: 200 + i * STEP, easing: "cubic-bezier(.2,.9,.3,1.3)", fill: "backwards" }
+    );
+    if (!el.dataset.page) return;
+    setTimeout(() => el.classList.add("peek"), 200 + i * STEP + 250);
+    setTimeout(() => el.classList.remove("peek"), 200 + i * STEP + 250 + STEP);
+  });
+})();
