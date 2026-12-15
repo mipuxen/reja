@@ -60,6 +60,9 @@
 
   window.eagleSound = {
     duration: 10.8,
+    isMuted() {
+      return muted;
+    },
     isPlaying() {
       return !audio.paused;
     },
