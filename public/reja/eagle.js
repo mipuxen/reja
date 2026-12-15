@@ -154,6 +154,7 @@
       return;
     }
     const next = otherPerch();
+    showUntil = 0;
     takeOff();
     cruiseUntil = performance.now() + CFG.cruiseMs;
     setTimeout(() => startLanding(next), CFG.cruiseMs);
@@ -164,6 +165,8 @@
 
   // reja yo'q paytda burgut sahifa bo'ylab aylanib uchib yuradi
   const wander = { x: 0, y: 0, next: 0 };
+  let showUntil = 0;
+  let scream = 0;
   function pickWander(now) {
     wander.x = 60 + Math.random() * Math.max(innerWidth - 120, 1);
     wander.y = 70 + Math.random() * Math.max(innerHeight - 160, 1);
@@ -188,12 +191,26 @@
 
   NAMES.forEach((n) =>
     IM[n].addEventListener("click", () => {
-      if (window.eagleSound) window.eagleSound.toggle();
-      if (isEmpty()) return pickWander(performance.now());
-      if (mode === "perched") upUntil = performance.now() + 160;
+      const snd = window.eagleSound;
+      const now = performance.now();
+      if (isEmpty()) {
+        if (snd) snd.toggle();
+        return pickWander(now);
+      }
+      if (mode === "perched") upUntil = now + 160;
       flapping = 1;
       flapT = 0.8;
-      startLanding(otherPerch());
+      // ovoz davomida butun ekran bo'ylab uchadi, qayta bosilsa qo'nadi
+      if (showUntil > now) {
+        showUntil = 0;
+        if (snd) snd.stop();
+        startLanding(otherPerch());
+        return;
+      }
+      if (snd) snd.play();
+      showUntil = now + (snd ? snd.duration : 10.8) * 1000;
+      takeOff();
+      pickWander(now);
     })
   );
 
@@ -207,6 +224,8 @@
     const dt = Math.min((now - lastT) / 1000, 0.05);
     lastT = now;
     t += dt;
+    const lvl = window.eagleSound ? window.eagleSound.level() : 0;
+    scream = Math.max(lvl, scream * Math.pow(0.02, dt));
 
     if (reduce) {
       if (!perch) {
@@ -217,7 +236,10 @@
       pos.x = p.x;
       pos.y = p.y;
       mode = "perched";
-    } else if (mode === "flying" && isEmpty()) {
+    } else if (mode === "flying" && showUntil && now >= showUntil && !isEmpty()) {
+      showUntil = 0;
+      startLanding(otherPerch());
+    } else if (mode === "flying" && (isEmpty() || showUntil > now)) {
       if (now > wander.next || Math.hypot(wander.x - pos.x, wander.y - pos.y) < 40) pickWander(now);
       vel.x += ((wander.x - pos.x) * 2.2 - vel.x * 1.6) * dt;
       vel.y += ((wander.y - pos.y) * 2.2 - vel.y * 1.6) * dt;
@@ -284,14 +306,16 @@
         flapT = flapping ? 0.9 + Math.random() * 0.5 : 1.6 + Math.random() * 1.6;
       }
       if (vel.y < -260) flapping = 1;
+      if (scream > 0.25) flapping = 1;
     } else if (mode === "landing") flapping = land && land.k > CFG.poseSwitch ? 0 : flapping;
     else flapping = 0;
-    flapPhase += dt * Math.PI * 2 * (flapping ? 2.6 : 0);
+    flapPhase += dt * Math.PI * 2 * (flapping ? 2.6 * (1 + scream * 1.4) : 0);
     const flap = flapping ? Math.sin(flapPhase) : 0;
 
     const bank = clamp(vel.y * 0.03, -14, 14);
     const fdir = facing * CFG.fly.dir;
-    IM.fly.style.transform = `scale(${fdir * (1 - Math.abs(flap) * 0.04)},${1 + flap * 0.18}) rotate(${bank * fdir}deg) translateY(${Math.cos(flapPhase) * S * 0.015}px)`;
+    const head = scream * (8 + Math.sin(t * 22) * 4);
+    IM.fly.style.transform = `scale(${fdir * (1 - Math.abs(flap) * 0.04) * (1 + scream * 0.08)},${(1 + flap * 0.18) * (1 + scream * 0.08)}) rotate(${(bank - head) * fdir}deg) translateY(${Math.cos(flapPhase) * S * 0.015}px)`;
     const ldir = facing * CFG.land.dir;
     IM.land.style.transform = `scale(${ldir},1) rotate(${mode === "landing" ? clamp(-vel.x * 0.01 * facing, -8, 8) : 0}deg)`;
     const sink = Math.sin(settleT * Math.PI) * 0.07;

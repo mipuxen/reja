@@ -47,7 +47,34 @@
   addEventListener("pointerdown", onGesture, true);
   addEventListener("keydown", onGesture, true);
 
+  // ovoz balandligi (har 0.1 soniyada) — burgut qichqirig'iga mos harakat uchun
+  const LEVELS = [
+    0, 0, 0, 0.02, 0.02, 0.02, 0.02, 0.03, 0.02, 0.17, 0.28, 0.06, 0.03, 0.03, 0.03, 0.03, 0.03, 0.02,
+    0.03, 0.48, 0.46, 0.13, 0.04, 0.03, 0.03, 0.03, 0.02, 0.02, 0.02, 0.03, 0.03, 0.02, 0.03, 0.43, 0.57,
+    0.08, 0.03, 0.03, 0.03, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.31, 0.63, 0.23, 0.04, 0.03, 0.03, 0.02,
+    0.03, 0.02, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.03, 0.03, 0.02, 0.02, 0.03, 0.03, 0.03, 0.02, 0.03,
+    0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.21, 0.38, 0.13, 0.03, 0.03, 0.03, 0.03,
+    0.03, 0.03, 0.21, 1, 0.13, 0.04, 0.03, 0.03, 0.02, 0.03, 0.03, 0.42, 0.56, 0.05, 0.04, 0.03, 0.03,
+    0.05, 0.03, 0.03, 0.23, 0.28, 0,
+  ];
+
   window.eagleSound = {
+    duration: 10.8,
+    isPlaying() {
+      return !audio.paused;
+    },
+    level() {
+      if (audio.paused) return 0;
+      return LEVELS[Math.floor(audio.currentTime * 10)] || 0;
+    },
+    play() {
+      waitingForGesture = false;
+      play();
+    },
+    stop() {
+      autoOn = false;
+      stop();
+    },
     auto() {
       autoOn = true;
       if (audio.paused) play();
