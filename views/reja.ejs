@@ -13,7 +13,7 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -274,7 +274,7 @@
       }
 
       header.text-center {
-        padding-top: 70px;
+        padding-top: 110px;
       }
 
       @media (max-width: 576px) {
@@ -477,6 +477,33 @@
       body.dark.has-wave {
         background-image: none;
       }
+
+      /* BRUCE logotipi: burgut "B" harfiga qo'nadi */
+      .brand {
+        display: inline-block;
+        margin-bottom: 26px;
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        font-size: 24px;
+        letter-spacing: 12px;
+        padding-left: 12px;
+        color: #1f2233;
+        text-decoration: none;
+      }
+
+      .brand:hover {
+        color: #6a5cf6;
+        text-decoration: none;
+      }
+
+      body.dark .brand {
+        color: #f1f2f8;
+      }
+
+      body.dark .brand:hover {
+        color: #b3a9ff;
+      }
+
     </style>
   </head>
   <body>
@@ -493,6 +520,7 @@
     </div>
     <div class="container page">
       <header class="text-center mb-5">
+        <a href="/" class="brand" aria-label="BRUCE"><span class="perch" data-perch="bruce">B</span>RUCE</a>
         <p class="eyebrow mb-2">KUNDALIK REJA</p>
         <h1 class="title mb-0"><span class="perch" data-perch="reja">Reja</span> <span class="va">va</span> <span class="perch" data-perch="maqsad">Maqsadlar</span></h1>
         <div class="line"></div>
