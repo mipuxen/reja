@@ -170,6 +170,7 @@
     wander.next = now + 2200 + Math.random() * 1800;
   }
   function startWander() {
+    if (window.eagleSound) window.eagleSound.auto();
     if (reduce) return;
     takeOff();
     pickWander(performance.now());
@@ -177,13 +178,17 @@
 
   if (list) {
     new MutationObserver((muts) => {
-      if (muts.some((m) => m.addedNodes.length)) onNewPlan();
+      if (muts.some((m) => m.addedNodes.length)) {
+        if (window.eagleSound) window.eagleSound.stopAuto();
+        onNewPlan();
+      }
       else if (isEmpty()) startWander();
     }).observe(list, { childList: true });
   }
 
   NAMES.forEach((n) =>
     IM[n].addEventListener("click", () => {
+      if (window.eagleSound) window.eagleSound.toggle();
       if (isEmpty()) return pickWander(performance.now());
       if (mode === "perched") upUntil = performance.now() + 160;
       flapping = 1;

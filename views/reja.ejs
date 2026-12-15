@@ -470,9 +470,20 @@
       body.dark .brand:hover {
         color: #b3a9ff;
       }
+
+      .sound-toggle {
+        right: 68px;
+        font-size: 15px;
+        opacity: 0.7;
+      }
+
+      .sound-toggle:hover {
+        opacity: 1;
+      }
     </style>
   </head>
   <body>
+    <button id="sound-toggle" class="theme-toggle sound-toggle" type="button" title="Ovoz">🔊</button>
     <button id="theme-toggle" class="theme-toggle" type="button" title="Qorongʻi rejim">🌙</button>
     <script src="/reja/theme.js"></script>
     <canvas id="wave-bg" class="wave-bg" aria-hidden="true"></canvas>
@@ -535,6 +546,7 @@
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js" integrity="sha512-Ml1VSBN6EvztM6zQK5FonKCmVH0+B41XRNBudijG+BSfhBhBFzXHphiMbjuTklwUQz0iw5714Ywaw8PO4N1Z1g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/browser.js"></script>
+    <script src="/reja/sound.js"></script>
     <script src="/reja/eagle.js"></script>
     <script src="/reja/wave.js"></script>
   </body>
