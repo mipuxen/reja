@@ -63,7 +63,6 @@
   let look = 0;
   let lookT = -1;
   let settleT = 0;
-  let cheerPending = false;
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, k) => a + (b - a) * k;
@@ -145,42 +144,7 @@
     settleT = 1;
     nextIdle = 3000 + Math.random() * 3000;
     foldUntil = performance.now() + CFG.foldMs;
-    if (cheerPending) {
-      cheerPending = false;
-      showCheer();
-    }
   }
-
-  // burgut bajarilgan rejani tabriklaydi
-  const CHEERS = ["Barakalla! 🎉", "Zo'r! 🦅", "Ofarin! ✨", "Davom eting! 💪"];
-  function showCheer() {
-    const tip = document.createElement("div");
-    tip.className = "cheer";
-    tip.textContent = CHEERS[Math.floor(Math.random() * CHEERS.length)];
-    tip.style.left = pos.x + "px";
-    tip.style.top = pos.y - H - 6 + "px";
-    document.body.appendChild(tip);
-    setTimeout(() => tip.remove(), 1800);
-    foldUntil = performance.now() + 900;
-  }
-
-  window.eagleCheer = function (el) {
-    if (!el) return;
-    if (reduce) {
-      perch = el;
-      perchFrac = fracFor(el);
-      const p = pointOf(perch, perchFrac);
-      pos.x = p.x;
-      pos.y = p.y;
-      showCheer();
-      return;
-    }
-    if (mode === "perched") upUntil = performance.now() + 160;
-    flapping = 1;
-    flapT = 0.8;
-    cheerPending = true;
-    startLanding(el);
-  };
 
   // reja qo'shilganda burgut uchib, boshqa so'zga qo'nadi
   function onNewPlan() {
@@ -221,12 +185,6 @@
     const dt = Math.min((now - lastT) / 1000, 0.05);
     lastT = now;
     t += dt;
-
-    if (perch && !perch.isConnected) {
-      cheerPending = false;
-      perch = null;
-      startLanding(perches[0]);
-    }
 
     if (reduce) {
       if (!perch) {

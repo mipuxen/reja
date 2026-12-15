@@ -302,63 +302,14 @@
         box-shadow: 0 16px 34px rgba(31, 34, 51, 0.12);
       }
 
-      .plan-check {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+      #item-list .item-text {
         flex: 1;
         min-width: 0;
-        cursor: pointer;
-      }
-
-      .done-me {
-        appearance: none;
-        -webkit-appearance: none;
-        flex: none;
-        width: 22px;
-        height: 22px;
-        border: 2px solid #6a5cf6;
-        border-radius: 7px;
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
-      }
-
-      .done-me:checked {
-        background: #6a5cf6;
-      }
-
-      .done-me:checked::after {
-        content: "✓";
-        color: #ffffff;
-        font-size: 13px;
-        font-weight: 700;
-        line-height: 1;
       }
 
       .item-text {
         position: relative;
         word-break: break-word;
-      }
-
-      .item-text::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 52%;
-        height: 2px;
-        width: 0;
-        background: currentColor;
-        transition: width 0.35s ease;
-      }
-
-      #item-list .plan-card.done {
-        opacity: 0.55;
-      }
-
-      #item-list .plan-card.done .item-text::after {
-        width: 100%;
       }
 
       .plan-actions {
@@ -402,38 +353,6 @@
         font-family: "Playfair Display", serif;
         font-size: 1.4rem;
         margin: 10px 0 0;
-      }
-
-      /* tabrik */
-      .cheer {
-        position: fixed;
-        z-index: 60;
-        padding: 6px 12px;
-        border-radius: 12px;
-        background: #6a5cf6;
-        color: #ffffff;
-        font-size: 13px;
-        font-weight: 600;
-        white-space: nowrap;
-        pointer-events: none;
-        transform: translate(-50%, -100%);
-        animation: cheer 1.8s ease forwards;
-      }
-
-      @keyframes cheer {
-        0% {
-          opacity: 0;
-          margin-top: 8px;
-        }
-        15%,
-        75% {
-          opacity: 1;
-          margin-top: 0;
-        }
-        100% {
-          opacity: 0;
-          margin-top: -10px;
-        }
       }
 
       /* qorong'i rejim */
@@ -483,14 +402,67 @@
 
       body.dark .empty-state,
       body.dark .seal {
-        color: #a3a5b8;
+        color: #b4b7cc;
+      }
+
+      body.dark .eyebrow,
+      body.dark .title .va,
+      body.dark .btn-add,
+      body.dark .btn-add:hover,
+      body.dark .btn-add:focus,
+      body.dark .seal-mark {
+        color: #b3a9ff;
+      }
+
+      body.dark .seal-mark,
+      body.dark .line {
+        border-color: #b3a9ff;
+      }
+
+      body.dark .line {
+        background: #b3a9ff;
+      }
+
+      body.dark .field::placeholder {
+        color: #8f92aa;
+      }
+
+      body.dark #item-list .item-text {
+        color: #f1f2f8;
+      }
+
+      body.dark #item-list .edit-me {
+        color: #b3a9ff;
+        border-color: #b3a9ff;
+        background-image: linear-gradient(#6a5cf6, #6a5cf6);
+      }
+
+      body.dark #item-list .delete-me {
+        color: #ff8a7d;
+        border-color: #ff8a7d;
+        background-image: linear-gradient(#c0392b, #c0392b);
+      }
+
+      body.dark #item-list .edit-me:hover,
+      body.dark #item-list .delete-me:hover {
+        color: #ffffff;
+      }
+
+      body.dark .btn-fill:hover span,
+      body.dark .btn-fill:focus span {
+        color: #14151f;
+      }
+
+      body.dark #clean-all {
+        color: #ffffff;
+        background-color: #c0392b;
+        border-color: #c0392b;
       }
 
       @media (prefers-reduced-motion: reduce) {
         #item-list .plan-card,
         #item-list .plan-card.adding,
-        .empty-state,
-        .item-text::after {
+        .empty-state {
           animation: none;
           transition: none;
         }
@@ -542,11 +514,8 @@
 
       <ul id="item-list" class="list-group pb-5 mt-4">
         <%items.map(function(item) { %>
-        <li class="list-group-item plan-card d-flex align-items-center justify-content-between <%=item.done ? 'done' : ''%>">
-          <label class="plan-check mb-0">
-            <input type="checkbox" class="done-me" data-id="<%=item._id%>" <%=item.done ? 'checked' : ''%> />
-            <span class="item-text"><%=item.reja%></span>
-          </label>
+        <li class="list-group-item plan-card d-flex align-items-center justify-content-between">
+          <span class="item-text"><%=item.reja%></span>
           <div class="plan-actions">
             <button data-id="<%=item._id%>" class="edit-me btn btn-secondary btn-sm mr-1">
               Oʻzgartirish
