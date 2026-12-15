@@ -2,10 +2,7 @@ console.log("Front end JS ishga tushdi");
 
 function itemTemplate(item) {
   return `<li class="list-group-item plan-card adding d-flex align-items-center justify-content-between">
-          <label class="plan-check mb-0">
-            <input type="checkbox" class="done-me" data-id="${item._id}" />
-            <span class="item-text">${item.reja}</span>
-          </label>
+          <span class="item-text">${item.reja}</span>
           <div class="plan-actions">
             <button data-id="${item._id}"
              class="edit-me btn btn-secondary btn-sm mr-1">Oʻzgartirish
@@ -38,22 +35,6 @@ document.getElementById("create-form").addEventListener("submit", function (e) {
       createField.focus();
     })
     .catch((err) => {
-      console.log("Iltimos, qaytadan harakat qiling!");
-    });
-});
-
-// done operation
-document.addEventListener("change", function (e) {
-  if (!e.target.classList.contains("done-me")) return;
-  const item = e.target.closest("li");
-  const done = e.target.checked;
-  item.classList.toggle("done", done);
-  if (done && window.eagleCheer) window.eagleCheer(item.querySelector(".item-text"));
-  axios
-    .post("/done-item", { id: e.target.getAttribute("data-id"), done: done })
-    .catch((err) => {
-      item.classList.toggle("done", !done);
-      e.target.checked = !done;
       console.log("Iltimos, qaytadan harakat qiling!");
     });
 });
