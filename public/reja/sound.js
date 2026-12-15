@@ -100,8 +100,10 @@
     paint();
     btn.addEventListener("click", () => {
       muted = !muted;
-      if (muted) stop();
-      else if (autoOn) play();
+      if (muted) {
+        stop();
+        dispatchEvent(new Event("reja-mute"));
+      } else if (autoOn) play();
       paint();
       try {
         localStorage.setItem("reja-sound", muted ? "off" : "on");
