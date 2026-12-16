@@ -3,6 +3,7 @@ const express = require("express");
 // const res = require("express/lib/response");
 const app = express();
 const fs = require("fs");
+const helmet = require("helmet");
 
 //MongoDB Connect
 const db = require("./server").db();
@@ -18,6 +19,32 @@ fs.readFile("database/user.json", "utf8", (err, data) => {
 });
 
 //1 Kirish code
+// helmet: xavfsizlik headerlari (sayt hozircha http, shuning uchun hsts o'chiq)
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com"],
+        scriptSrcAttr: ["'unsafe-inline'"],
+        styleSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          "https://cdnjs.cloudflare.com",
+          "https://fonts.googleapis.com",
+          "https://stackpath.bootstrapcdn.com",
+        ],
+        fontSrc: ["'self'", "data:", "https://cdnjs.cloudflare.com", "https://fonts.gstatic.com"],
+        imgSrc: ["'self'", "data:", "blob:"],
+        connectSrc: ["'self'"],
+        upgradeInsecureRequests: null,
+      },
+    },
+    strictTransportSecurity: false,
+    crossOriginOpenerPolicy: false,
+    originAgentCluster: false,
+  }),
+);
 app.use(express.static("public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
